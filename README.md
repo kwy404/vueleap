@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/kwy404/vueleap@main/assets/banner-dark.svg">
-    <img src="https://cdn.jsdelivr.net/gh/kwy404/vueleap@main/assets/banner.svg" width="820" alt="Hop the frog leaps from a lily pad marked 2 to a lily pad marked 3">
-  </picture>
+  <img src="https://cdn.jsdelivr.net/gh/kwy404/vueleap@main/assets/social-preview.png" width="820" alt="A hopscotch court drawn in chalk, with Hop the frog leaping between the squares and the text Paste Vue 2, get Vue 3">
 </p>
 
 <h1 align="center">vueleap</h1>
@@ -16,7 +13,14 @@
 <p align="center">
   <a href="https://kwy404.github.io/vueleap/">Website and live demo</a> &middot;
   <a href="https://kwy404.github.io/vueleap/report-example.html">Sample report</a> &middot;
-  <a href="https://github.com/kwy404/vueleap/blob/main/i18n/README.pt-BR.md">Português</a>
+  <a href="https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html">Rules</a>
+</p>
+
+<p align="center">
+  English &middot;
+  <a href="i18n/README.pt.md">Português</a> &middot;
+  <a href="i18n/README.es.md">Español</a> &middot;
+  <a href="i18n/README.ja.md">日本語</a>
 </p>
 
 vueleap reads a Vue 2 project and tells you what breaks on Vue 3, file by file and line by line. It rewrites the changes that are pure renames, links every other finding to the official migration guide, and prints the `@vue/compat` flags the rest of the code still needs.
@@ -38,7 +42,7 @@ npx vueleap --compat           # print only the @vue/compat config
 npx vueleap --fail-on error    # exit with code 1 in CI
 ```
 
-Run `npx vueleap --help` for every option, or `--list-rules` for the 41 checks. They cover templates, scripts, styles and `package.json`, including filters, `$listeners`, the event bus API, `$set`, the global API, lifecycle and directive hook renames, `v-model` and `.sync`, keyCode modifiers, functional components, transition classes, render functions and Vue 2 only libraries.
+Run `npx vueleap --help` for every option, or `--list-rules` for the 43 checks. They cover templates, scripts, styles and `package.json`, including filters, `$listeners`, the event bus API, `$set`, the global API, lifecycle and directive hook renames, `v-model` and `.sync`, keyCode modifiers, functional components, async components, `ref` inside `v-for`, transition classes, render functions and Vue 2 only libraries.
 
 ## Safe fixes
 
@@ -89,7 +93,7 @@ Other exports: `analyzeSource`, `planFixes`, `applyEdits`, `formatPretty`, `form
 
 ## Guides
 
-- [Migration guide](https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html)
+- [Migration guide](https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html) (also in [Português](https://kwy404.github.io/vueleap/pt/), [Español](https://kwy404.github.io/vueleap/es/) and [日本語](https://kwy404.github.io/vueleap/ja/))
 - [Rules reference](https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html)
 - [Compat flags](https://kwy404.github.io/vueleap/vue-compat-build-flags.html)
 - [v-model on components](https://kwy404.github.io/vueleap/v-model-changes-vue-3.html)

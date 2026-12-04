@@ -76,6 +76,7 @@ derived from that call.
    (unusual syntax), then run `npm run test:update` and review the snapshot
    diff. A test fails if a rule is never triggered by the fixtures.
 6. **Document it** in the rule table of `README.md`.
+7. **Translate it.** Add the title and description to `site/i18n/rules/pt.json`, `es.json` and `ja.json`, then run `npm run docs:build && npm run check:i18n`. The check fails when a rule has no translation.
 
 ## Documentation site and images
 
@@ -84,13 +85,18 @@ edit the scripts, not the HTML:
 
 | Script | What it does |
 | --- | --- |
-| `scripts/render-assets.mjs` | Terminal SVG, animated demo, banners, card sources and `docs/report-example.html`, all from real CLI output |
-| `scripts/build-docs.mjs` | Every docs page, rule tables, sitemap and robots.txt |
+| `scripts/render-assets.mjs` | Terminal SVG, animated demo and `docs/report-example.html`, all from real CLI output |
+| `site/build.mjs` | Every docs page in four languages (en, pt, es, ja), rule tables, sitemap and robots.txt. UI text is in `site/i18n`, guide text in `site/guides` |
+| `scripts/fonts.mjs` | Copies the self hosted fonts into `docs/fonts` |
+| `scripts/cards.mjs` | The share card sources in `scripts/cards` |
+| `scripts/check-docs.mjs`, `scripts/check-i18n.mjs` | Links, classes and the four languages |
 | `scripts/highlight-docs.mjs` | VS Code style syntax highlighting with Shiki (idempotent) |
 | `scripts/render-png.sh` | `og.png`, `social-preview.png` and `report.png` with Edge or Chrome headless |
 
 ```bash
-npm run docs:build   # build, assets, pages, highlighting
+npm run docs:build   # build, assets, fonts, pages, highlighting, cards
+npm run docs:check   # links, classes, dashes
+npm run check:i18n   # the four languages stay in step
 npm run docs:png     # PNG screenshots
 ```
 

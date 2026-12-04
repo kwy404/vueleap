@@ -1,0 +1,353 @@
+{
+  "lang": {
+    "html": "ja",
+    "og": "ja_JP",
+    "name": "日本語",
+    "current": "言語: 日本語。言語を変更",
+    "menu": "言語"
+  },
+  "common": {
+    "skip": "本文へ移動",
+    "home": "vueleap のホーム",
+    "github": "GitHub の vueleap",
+    "theme": "ライトとダークのテーマを切り替え",
+    "themeTitle": "ライトまたはダークテーマ",
+    "menu": "メニュー",
+    "close": "閉じる",
+    "changelog": "変更履歴",
+    "line": "行",
+    "guide": "ガイド",
+    "yes": "あり",
+    "none": "なし",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "copyCode": "{what}をコピー",
+    "pressCopy": "Ctrl+C を押してください",
+    "sampleReport": "サンプルレポート(英語)",
+    "terminal": "ターミナル",
+    "whatCommand": "コマンド",
+    "whatDiff": "diff",
+    "whatCode": "{title} のコード"
+  },
+  "nav": {
+    "main": "メイン",
+    "mobile": "モバイル",
+    "try": "試す",
+    "journey": "道のり",
+    "guide": "移行ガイド",
+    "rules": "ルール",
+    "compat": "互換フラグ",
+    "report": "サンプルレポート(英語)"
+  },
+  "search": {
+    "button": "検索",
+    "dialog": "ドキュメントを検索",
+    "placeholder": "ガイド、ルール、互換フラグを検索",
+    "close": "検索を閉じる",
+    "empty": "一致するものがありません。<code>filters</code> のようなルール ID や <code>GLOBAL_MOUNT</code> のようなフラグで試してください。",
+    "move": "で移動",
+    "open": "で開く",
+    "results": "検索結果",
+    "kinds": {
+      "home": "ホーム",
+      "guide": "ガイド",
+      "rule": "ルール",
+      "flag": "互換フラグ",
+      "page": "ページ",
+      "journey": "道のり"
+    },
+    "tryTitle": "ブラウザーで試す",
+    "tryText": "ライブデモ 貼り付け 変換 コンポーネント 例",
+    "journeyTitle": "移行の道のり",
+    "journeyText": "インストール npx スキャン 理解 修正 互換 公開 チェックリスト",
+    "reportTitle": "サンプル HTML レポート",
+    "reportText": "レポート shop-front 検出結果"
+  },
+  "home": {
+    "title": "vueleap: Vue 2 のコードを Vue 3 へ",
+    "description": "vueleap は Vue 2 アプリを Vue 3 へ移すときに壊れる箇所を見つけ、安全な変更を書き換え、残りに必要な @vue/compat フラグを表示します。",
+    "sceneAlt": "歩道にチョークで描かれたけんけんぱのコートと、番号つきのマスの間を跳ぶカエルの Hop"
+  },
+  "hero": {
+    "kicker": "Vue 2 から Vue 3 へ、1 マスずつ",
+    "titleA": "Vue 2 を貼る。",
+    "titleB": "Vue 3 が届く。",
+    "lead": "vueleap は安全に書き換えられるものを書き換え、残りは行ごとに公式ガイドつきで知らせます。ここで試してから、プロジェクト全体で実行してください。",
+    "hint": "マスにカーソルを合わせるかタップすると、Hop がそこへ跳びます。",
+    "start": "スタート",
+    "heaven": "天国",
+    "sceneAria": "けんけんぱのコート。下のボタンで Hop をマスへ送れます。",
+    "squareLabel": "Hop を {n} のマスへ送る",
+    "runTitle": "次はプロジェクト全体で実行",
+    "runText": "コマンドは 1 つ、設定は不要、何もアップロードしません。<code>.vue</code>、スクリプト、スタイルのファイルと <code>package.json</code> を読み取ります。",
+    "ctaJourney": "道のりを進む",
+    "ctaGuide": "移行ガイド",
+    "season": "季節の飾り"
+  },
+  "install": {
+    "aria": "パッケージマネージャー",
+    "terminal": "ターミナル ({pm})",
+    "once": "インストール不要で 1 回実行",
+    "project": "またはプロジェクトに追加",
+    "commands": "{pm} のコマンド"
+  },
+  "try": {
+    "examples": "例を試す",
+    "exampleList": "例",
+    "idle": "コードを編集すると、ブラウザー内で vueleap が動きます。",
+    "loading": "このページに vueleap を読み込んでいます...",
+    "live": "ブラウザー内で実行中。何もアップロードされません。",
+    "loadError": "vueleap を読み込めませんでした。接続を確認して、もう一度編集してください。",
+    "stopped": "このコードで vueleap が停止しました: {message}",
+    "start": "スタート",
+    "heaven": "天国",
+    "vue2": "Vue 2",
+    "vue3": "Vue 3",
+    "clear": "クリア",
+    "copyAria": "Vue 3 のコードをコピー",
+    "inputAria": "Vue 2 のコード。編集するか、自分のコードを貼り付けてください。",
+    "outputAria": "vueleap が書いた Vue 3 のコード",
+    "legendNew": "書き換え済み",
+    "legendLeft": "手作業が必要。詳細はカーソルを合わせて確認",
+    "rewritten": "vueleap が書き換えました",
+    "examplesByKey": {
+      "component": "コンポーネント",
+      "directive": "ディレクティブ",
+      "main": "main.js",
+      "transition": "トランジション",
+      "render": "render 関数"
+    },
+    "empty": "Vue 2 のコンポーネント、スクリプト、スタイルシートを Vue 2 エディターに貼り付けてください。入力に合わせて Vue 3 版が表示されます。",
+    "clean": "変更はありません。vueleap の判断では、このコードはすでに Vue 3 で動きます。",
+    "pillFixed": "<b>{n}</b> 件を書き換え",
+    "pillLeft": "<b>{n}</b> 件が手作業",
+    "pillFlag": "互換フラグ <b>{n}</b> 件",
+    "pillFlags": "互換フラグ <b>{n}</b> 件",
+    "fixedOne": "{n} 件の変更を書き換えました",
+    "fixedMany": "{n} 件の変更を書き換えました",
+    "leftOne": "{n} 件の変更が手作業です",
+    "leftMany": "{n} 件の変更が手作業です",
+    "noneFixed": "このファイルには単純な名前変更がないため、書き換えはありません。",
+    "noneLeft": "残りはありません。このファイルは Vue 3 に対応済みです。",
+    "flagsLine": "それらが終わるまでは、<code>@vue/compat</code> が次のフラグでこのファイルを動かし続けます",
+    "sev": {
+      "error": "エラー",
+      "warning": "警告",
+      "info": "情報"
+    },
+    "warn": "vueleap はこのコードの一部を読み取れず、スキップしました。",
+    "line": "行"
+  },
+  "journey": {
+    "kicker": "移行の道のり",
+    "title": "Vue 2 から Vue 3 までの 5 マス",
+    "lead": "どのマスでもアプリは動き続けます。スクロールして Hop の跳躍を見てください。",
+    "route": "移行の道のり",
+    "stopKicker": "{n} マス目: {label}",
+    "stopSearch": "{n} マス目: {label}",
+    "labels": [
+      "スキャン",
+      "把握",
+      "修正",
+      "互換",
+      "公開"
+    ],
+    "stops": [
+      {
+        "title": "プロジェクト全体をスキャン",
+        "text": "<p class=\"vl-lede\">1 つのコマンドでテンプレート、スクリプト、スタイル、<code>package.json</code> を読み取り、壊れる箇所をルールごとに、ファイル、行、公式ガイドつきでまとめます。<code>node_modules</code>、<code>dist</code>、<code>.gitignore</code> にあるものは対象外です。</p><ul class=\"vl-points\"><li>ファイルを読むだけ。実行もアップロードもしません。</li><li>SFC、JSX と TSX、TypeScript、script setup、クラスコンポーネントに対応。</li></ul>",
+        "terminalAria": "Vue 2 のサンプルアプリでの npx vueleap の出力",
+        "more": "... 完全なレポートにはさらに {n} 個のルールグループ"
+      },
+      {
+        "title": "作業の大きさを知る",
+        "text": "<p class=\"vl-lede\">これは小さな Vue 2 のショップです。{files} ファイルで {total} 件を検出し、工数スコアは {score}({level})でした。同じレポートをチームと共有できます。</p>",
+        "scanned": "{n} ファイルをスキャン",
+        "findings": "検出",
+        "errors": "エラー",
+        "warnings": "警告",
+        "fixable": "自動修正可",
+        "open": "サンプルレポート全体を開く(英語)",
+        "barsAria": "ルール別の検出数"
+      },
+      {
+        "title": "安全な変更は自動で書かせる",
+        "text": "<p class=\"vl-lede\">名前の変更はその場で書き換えられ、書式はそのままです。<code>--fix</code> はまず diff を表示し、<code>--write</code> を付けるまで何も書き込みません。サンプルアプリでは {files} ファイルの {fixed} 件を修正します。</p>",
+        "preview": "プレビュー",
+        "apply": "適用"
+      },
+      {
+        "title": "最後の修正の前に Vue 3 で起動",
+        "text": "<p class=\"vl-lede\"><code>@vue/compat</code> の移行ビルドは、機能ごとに 1 つのフラグで Vue 2 スタイルのコードを Vue 3 上で動かします。vueleap はコードに必要な最小の設定を表示し、それ以外は Vue 3 モードのままにします。<a href=\"{link}\">フラグの仕組み</a>を読んでください。</p>",
+        "flagsFor": "サンプルアプリの現在のフラグ",
+        "split": "ランタイム {runtime}、コンパイラー {compiler}",
+        "goal": "目標はゼロです。修正のたびに再実行し、消えたフラグを削除してください。",
+        "generated": "サンプルアプリ向けに npx vueleap --compat が生成しました。"
+      },
+      {
+        "title": "Vue 3 に着地して、そこに留まる",
+        "text": "<p class=\"vl-lede\">チームの進み具合に合わせてタスクにチェックを入れてください。リストはこのブラウザーに保存されます。最後のフラグが消えたら CI で止めて、Vue 2 専用のコードが戻らないようにします。</p>"
+      }
+    ],
+    "checklist": {
+      "aria": "移行チェックリスト",
+      "count": "/ {n} 件のタスクが完了",
+      "progress": "移行チェックリストの進捗",
+      "reset": "リセット",
+      "landedTitle": "Hop が天国に着きました。",
+      "landedText": "すべてのタスクが完了しました。アプリは互換フラグなしで Vue 3 で動いています。",
+      "saved": "このブラウザー内にだけ保存されます。何も送信されません。",
+      "groups": [
+        [
+          "プロジェクトで vueleap を実行する",
+          "置き換えが必要な Vue 2 専用の依存関係を一覧にする"
+        ],
+        [
+          "各エラーグループとそのガイドを読む",
+          "順番を決める: ツール、互換、修正、ライブラリ"
+        ],
+        [
+          "安全な修正を diff で確認する",
+          "書き込んでコミットする",
+          "残りの検出をルールごとに修正する"
+        ],
+        [
+          "ビルドツールを更新し、vue-template-compiler を外す",
+          "表示されたフラグで Vue 3 と @vue/compat をインストールする"
+        ],
+        [
+          "vue-router 4、Pinia か Vuex 4、Vue 3 対応の UI ライブラリへ移る",
+          "最後の互換フラグと @vue/compat を外す",
+          "Vue 2 のコードが戻らないよう CI で止める"
+        ]
+      ]
+    },
+    "levels": {
+      "none": "なし",
+      "small": "小",
+      "moderate": "中",
+      "large": "大",
+      "very large": "特大"
+    }
+  },
+  "guides": {
+    "kicker": "ガイド",
+    "title": "必要なときに、もっと読む",
+    "go": "ガイドを開く",
+    "stepper": "ガイド",
+    "breadcrumb": "パンくずリスト",
+    "of": "ガイド {n} / {total}",
+    "onPage": "このページの内容",
+    "prev": "前へ",
+    "next": "次へ",
+    "home": "ホーム",
+    "seeRun": "動かして見る",
+    "homeTitle": "ブラウザーで試す",
+    "homeText": "Vue 2 のコンポーネントを貼り付けて、Vue 3 版を読みましょう。",
+    "reportText": "vueleap が Vue 2 のサンプルショップ向けに書いた HTML レポートです。",
+    "pager": "前後のガイド",
+    "updated": "{date} 更新"
+  },
+  "rules": {
+    "search": "ルール、API、互換フラグを検索",
+    "searchAria": "チェックを検索",
+    "severity": "重大度",
+    "all": "すべての重大度",
+    "error": "エラー",
+    "warning": "警告",
+    "info": "情報",
+    "fixOnly": "自動修正できるものだけ",
+    "count": "{total} 件中 {n} 件のチェックを表示",
+    "empty": "この検索に一致するチェックはありません。",
+    "cols": {
+      "rule": "ルール",
+      "severity": "重大度",
+      "changes": "変わる内容",
+      "flag": "@vue/compat フラグ",
+      "fix": "自動修正",
+      "docs": "ドキュメント"
+    },
+    "groups": {
+      "template": "テンプレート",
+      "script": "スクリプトとコンポーネントオプション",
+      "style": "スタイル",
+      "dependencies": "依存関係"
+    },
+    "sev": {
+      "error": "エラー",
+      "warning": "警告",
+      "info": "情報"
+    },
+    "flagCols": {
+      "flag": "フラグ",
+      "kind": "種類",
+      "rules": "vueleap のルール"
+    },
+    "runtime": "ランタイム",
+    "compiler": "コンパイラー",
+    "listbox": "重大度で絞り込み"
+  },
+  "faq": {
+    "kicker": "よくある質問",
+    "title": "跳ぶ前に",
+    "more": "ほかに質問がありますか? GitHub で <a href=\"{link}\">issue を開いて</a>ください。",
+    "items": [
+      [
+        "自分のコードで実行しても安全ですか?",
+        "はい。vueleap は既定ではファイルを読むだけです。`--fix` は diff を表示するだけで、`--write` を付けない限り何も書き込まず、プロジェクトフォルダー外のファイルには触れません。このページのデモはブラウザー内で動き、何も送信しません。"
+      ],
+      [
+        "何を書き換えて、何を任せられますか?",
+        "単純な名前変更は書き換えられます。ライフサイクルとディレクティブのフック、keyCode 修飾子、`.sync`、`$scopedSlots`、トランジションのクラス、`@hook:` イベント、`productionTip` です。それ以外は、行番号、説明、公式ガイドつきの検出として表示されます。{total} 件のチェックのうち {fixable} 件が該当します。"
+      ],
+      [
+        "TypeScript、script setup、クラスコンポーネントに対応していますか?",
+        "はい。`lang=\"ts\"` の単一ファイルコンポーネント、TSX、Vue 2.7 の `<script setup>`、vue-property-decorator のクラスコンポーネントを解析します。Pug テンプレートは警告を出してスキップします。"
+      ],
+      [
+        "コードから使えますか?",
+        "はい。`analyze(dir)` と `fix(dir)` はプロジェクトに、`analyzeSource(code)` と `fixSource(code)` はメモリ上の 1 ファイルに使えます。Node でもブラウザーでも動きます。"
+      ]
+    ]
+  },
+  "footer": {
+    "tagline": "1 つのコマンドで Vue 2 を Vue 3 へ移行。無料のオープンソースで、MIT ライセンスです。",
+    "made": "作者",
+    "onGithub": "GitHub の Alexandre Kohler",
+    "onLinkedin": "LinkedIn の Alexandre Kohler",
+    "built": "{monsoon}、{voodoo}、{glyphfox} で作成。",
+    "guides": "ガイド",
+    "project": "プロジェクト",
+    "more": "kwy404 のほかのプロジェクト",
+    "issues": "Issues",
+    "contributing": "コントリビュート",
+    "bottom": "vueleap {version}、MIT ライセンス。",
+    "sitemap": "サイトマップ"
+  },
+  "projects": {
+    "Monsoon": "ビルド不要のユーティリティファースト CSS。",
+    "Voodoo.js": "ビルド不要のリアクティブ HTML。",
+    "glyphfox": "Web 向けの大きなアイコンライブラリ。",
+    "breakhound": "どんな JavaScript ライブラリでもバグを見つける。",
+    "graphemely": "絵文字を壊さない文字列の切り詰め。",
+    "numberparrot": "ローカライズされた数値を元に戻す。",
+    "edgegoat": "エッジケースのテスト入力。",
+    "cookieowl": "LGPD と GDPR 向けの Cookie 同意。",
+    "installkite": "どんなサイトもインストール可能でオフライン対応に。",
+    "a11ymedic": "正確な修正つきのアクセシビリティチェック。",
+    "fontsketch": "あなたの手書きをフォントに。",
+    "kastor": "ほぼすべてのデータベースに対応する TypeScript ORM。"
+  },
+  "season": {
+    "mode": "{name}モード"
+  },
+  "lost": {
+    "title": "ページが見つかりません | vueleap",
+    "description": "このページは存在しません。",
+    "alt": "存在しないけんけんぱのマスを探す Hop",
+    "kicker": "404",
+    "h1": "Hop がこのマスを外しました",
+    "lead": "お探しのページは跳んで行ったか、最初から存在しませんでした。次のガイドはまだコートにあります:",
+    "back": "コートへ戻る"
+  }
+}

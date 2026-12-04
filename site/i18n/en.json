@@ -1,0 +1,353 @@
+{
+  "lang": {
+    "html": "en",
+    "og": "en_US",
+    "name": "English",
+    "current": "Language: English. Change language",
+    "menu": "Languages"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "home": "vueleap home",
+    "github": "vueleap on GitHub",
+    "theme": "Switch between light and dark theme",
+    "themeTitle": "Light or dark theme",
+    "menu": "Menu",
+    "close": "Close",
+    "changelog": "Changelog",
+    "line": "line",
+    "guide": "Guide",
+    "yes": "Yes",
+    "none": "none",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyCode": "Copy {what}",
+    "pressCopy": "Press Ctrl+C",
+    "sampleReport": "Sample report (English)",
+    "terminal": "Terminal",
+    "whatCommand": "command",
+    "whatDiff": "diff",
+    "whatCode": "{title} code"
+  },
+  "nav": {
+    "main": "Main",
+    "mobile": "Mobile",
+    "try": "Try it",
+    "journey": "Journey",
+    "guide": "Migration guide",
+    "rules": "Rules",
+    "compat": "Compat flags",
+    "report": "Sample report (English)"
+  },
+  "search": {
+    "button": "Search",
+    "dialog": "Search the docs",
+    "placeholder": "Search guides, rules and compat flags",
+    "close": "Close search",
+    "empty": "Nothing matches. Try a rule id like <code>filters</code> or a flag like <code>GLOBAL_MOUNT</code>.",
+    "move": "to move",
+    "open": "to open",
+    "results": "Search results",
+    "kinds": {
+      "home": "Home",
+      "guide": "Guide",
+      "rule": "Rule",
+      "flag": "Compat flag",
+      "page": "Page",
+      "journey": "Journey"
+    },
+    "tryTitle": "Try it in the browser",
+    "tryText": "live demo paste convert component example",
+    "journeyTitle": "The migration journey",
+    "journeyText": "install npx scan understand fix compat ship checklist",
+    "reportTitle": "Sample HTML report",
+    "reportText": "report shop-front findings"
+  },
+  "home": {
+    "title": "vueleap: upgrade Vue 2 code to Vue 3",
+    "description": "vueleap finds what breaks when a Vue 2 app moves to Vue 3, rewrites the safe changes and prints the @vue/compat flags the rest needs.",
+    "sceneAlt": "A hopscotch court drawn in chalk on the pavement, with Hop the frog leaping between the numbered squares"
+  },
+  "hero": {
+    "kicker": "Vue 2 to Vue 3, one square at a time",
+    "titleA": "Paste Vue 2.",
+    "titleB": "Get Vue 3.",
+    "lead": "vueleap rewrites what is safe to rewrite and points at the rest, line by line, with the official guide for each change. Try it here, then run it on your whole project.",
+    "hint": "Hover or tap a square and Hop jumps there.",
+    "start": "START",
+    "heaven": "HEAVEN",
+    "sceneAria": "Hopscotch court. Use the buttons below to send Hop to a square.",
+    "squareLabel": "Send Hop to square {n}",
+    "runTitle": "Now run it on the whole project",
+    "runText": "One command, no config, nothing uploaded. It reads <code>.vue</code>, script and style files plus <code>package.json</code>.",
+    "ctaJourney": "Follow the journey",
+    "ctaGuide": "Migration guide",
+    "season": "Seasonal decoration"
+  },
+  "install": {
+    "aria": "Package manager",
+    "terminal": "Terminal ({pm})",
+    "once": "run it once, nothing to install",
+    "project": "or add it to the project",
+    "commands": "{pm} commands"
+  },
+  "try": {
+    "examples": "Try an example",
+    "exampleList": "Examples",
+    "idle": "Edit the code to run vueleap in your browser.",
+    "loading": "Loading vueleap into this page...",
+    "live": "Running in your browser. Nothing is uploaded.",
+    "loadError": "Could not load vueleap. Check the connection and edit again.",
+    "stopped": "vueleap stopped on this code: {message}",
+    "start": "START",
+    "heaven": "HEAVEN",
+    "vue2": "Vue 2",
+    "vue3": "Vue 3",
+    "clear": "Clear",
+    "copyAria": "Copy the Vue 3 code",
+    "inputAria": "Vue 2 code. Edit it or paste your own.",
+    "outputAria": "Vue 3 code written by vueleap",
+    "legendNew": "Rewritten",
+    "legendLeft": "Left for you, hover for details",
+    "rewritten": "Rewritten by vueleap",
+    "examplesByKey": {
+      "component": "Component",
+      "directive": "Directive",
+      "main": "main.js",
+      "transition": "Transition",
+      "render": "Render function"
+    },
+    "empty": "Paste a Vue 2 component, a script or a stylesheet into the Vue 2 editor. The Vue 3 version shows up as you type.",
+    "clean": "Nothing to change. As far as vueleap can tell, this code already runs on Vue 3.",
+    "pillFixed": "<b>{n}</b> rewritten",
+    "pillLeft": "<b>{n}</b> left for you",
+    "pillFlag": "<b>{n}</b> compat flag",
+    "pillFlags": "<b>{n}</b> compat flags",
+    "fixedOne": "{n} change rewritten for you",
+    "fixedMany": "{n} changes rewritten for you",
+    "leftOne": "{n} change left for you",
+    "leftMany": "{n} changes left for you",
+    "noneFixed": "Nothing in this file is a pure rename, so nothing was rewritten.",
+    "noneLeft": "Nothing left. This file is ready for Vue 3.",
+    "flagsLine": "Until those are done, <code>@vue/compat</code> keeps this file running with",
+    "sev": {
+      "error": "error",
+      "warning": "warning",
+      "info": "info"
+    },
+    "warn": "vueleap could not read part of this code and skipped it.",
+    "line": "line"
+  },
+  "journey": {
+    "kicker": "The migration journey",
+    "title": "Five squares from Vue 2 to Vue 3",
+    "lead": "The app keeps running at every square. Scroll along and watch Hop jump.",
+    "route": "Migration journey",
+    "stopKicker": "Square {n}: {label}",
+    "stopSearch": "Square {n}: {label}",
+    "labels": [
+      "Scan",
+      "Understand",
+      "Fix",
+      "Compat",
+      "Ship"
+    ],
+    "stops": [
+      {
+        "title": "Scan the whole project",
+        "text": "<p class=\"vl-lede\">One command reads templates, scripts, styles and <code>package.json</code>, and groups what breaks by rule, with the file, the line and the official guide. It skips <code>node_modules</code>, <code>dist</code> and anything in <code>.gitignore</code>.</p><ul class=\"vl-points\"><li>Only reads files. Nothing runs, nothing is uploaded.</li><li>SFCs, JSX and TSX, TypeScript, script setup and class components.</li></ul>",
+        "terminalAria": "Output of npx vueleap on a sample Vue 2 app",
+        "more": "... {n} more rule groups in the full report"
+      },
+      {
+        "title": "Know how big the job is",
+        "text": "<p class=\"vl-lede\">This is a small Vue 2 shop: {total} findings in {files} files, with an effort score of {score} ({level}). Share the same report with your team.</p>",
+        "scanned": "{n} files scanned",
+        "findings": "Findings",
+        "errors": "Errors",
+        "warnings": "Warnings",
+        "fixable": "Auto fixable",
+        "open": "Open the full sample report (English)",
+        "barsAria": "Findings by rule"
+      },
+      {
+        "title": "Let the safe changes write themselves",
+        "text": "<p class=\"vl-lede\">Renames are rewritten in place and your formatting stays. <code>--fix</code> prints a diff first and writes nothing until you add <code>--write</code>. On the sample app it fixes {fixed} findings in {files} files.</p>",
+        "preview": "preview",
+        "apply": "apply"
+      },
+      {
+        "title": "Boot on Vue 3 before the last fix",
+        "text": "<p class=\"vl-lede\">The <code>@vue/compat</code> migration build runs Vue 2 style code on Vue 3, one flag per feature. vueleap prints the smallest config your code needs, everything else in Vue 3 mode. Read <a href=\"{link}\">how the flags work</a>.</p>",
+        "flagsFor": "flags for the sample app today",
+        "split": "{runtime} runtime, {compiler} compiler",
+        "goal": "The goal is zero. Rerun after each fix and delete the flags that disappear.",
+        "generated": "Generated by npx vueleap --compat for the sample app."
+      },
+      {
+        "title": "Land on Vue 3 and stay there",
+        "text": "<p class=\"vl-lede\">Tick the tasks as your team goes; the list is saved in this browser. When the last flag is gone, gate CI so Vue 2 only code never comes back.</p>"
+      }
+    ],
+    "checklist": {
+      "aria": "Migration checklist",
+      "count": "of {n} tasks done",
+      "progress": "Migration checklist progress",
+      "reset": "Reset",
+      "landedTitle": "Hop reached HEAVEN.",
+      "landedText": "Every task is done. Your app runs on Vue 3 with no compat flags left.",
+      "saved": "Saved in this browser only. Nothing is sent anywhere.",
+      "groups": [
+        [
+          "Run vueleap on the project",
+          "List the Vue 2 only dependencies to replace"
+        ],
+        [
+          "Read every error group and its guide",
+          "Agree on the order: tooling, compat, fixes, libraries"
+        ],
+        [
+          "Preview the safe fixes as a diff",
+          "Write them and commit",
+          "Fix the remaining findings rule by rule"
+        ],
+        [
+          "Upgrade the build tooling, drop vue-template-compiler",
+          "Install Vue 3 and @vue/compat with the printed flags"
+        ],
+        [
+          "Move to vue-router 4, Pinia or Vuex 4 and Vue 3 UI libraries",
+          "Remove the last compat flag and @vue/compat",
+          "Gate CI so Vue 2 code never comes back"
+        ]
+      ]
+    },
+    "levels": {
+      "none": "none",
+      "small": "small",
+      "moderate": "moderate",
+      "large": "large",
+      "very large": "very large"
+    }
+  },
+  "guides": {
+    "kicker": "Guides",
+    "title": "Read more when you need it",
+    "go": "Open the guide",
+    "stepper": "Guides",
+    "breadcrumb": "Breadcrumb",
+    "of": "Guide {n} of {total}",
+    "onPage": "On this page",
+    "prev": "Previous",
+    "next": "Next",
+    "home": "Home",
+    "seeRun": "See it run",
+    "homeTitle": "Try it in the browser",
+    "homeText": "Paste a Vue 2 component and read the Vue 3 version.",
+    "reportText": "The HTML report vueleap wrote for a sample Vue 2 shop.",
+    "pager": "Previous and next guide",
+    "updated": "Updated {date}"
+  },
+  "rules": {
+    "search": "Search rules, APIs or compat flags",
+    "searchAria": "Search the checklist",
+    "severity": "Severity",
+    "all": "All severities",
+    "error": "Errors",
+    "warning": "Warnings",
+    "info": "Info",
+    "fixOnly": "Auto fixable only",
+    "count": "{n} of {total} checks shown",
+    "empty": "No check matches this search.",
+    "cols": {
+      "rule": "Rule",
+      "severity": "Severity",
+      "changes": "What changes",
+      "flag": "@vue/compat flag",
+      "fix": "Auto fix",
+      "docs": "Docs"
+    },
+    "groups": {
+      "template": "Templates",
+      "script": "Scripts and component options",
+      "style": "Styles",
+      "dependencies": "Dependencies"
+    },
+    "sev": {
+      "error": "error",
+      "warning": "warning",
+      "info": "info"
+    },
+    "flagCols": {
+      "flag": "Flag",
+      "kind": "Kind",
+      "rules": "vueleap rules"
+    },
+    "runtime": "Runtime",
+    "compiler": "Compiler",
+    "listbox": "Filter by severity"
+  },
+  "faq": {
+    "kicker": "Questions",
+    "title": "Before the leap",
+    "more": "Something else? <a href=\"{link}\">Open an issue</a> on GitHub.",
+    "items": [
+      [
+        "Is it safe to run on my code?",
+        "Yes. By default vueleap only reads files. `--fix` prints a diff and writes nothing unless you add `--write`, and it never touches files outside the project folder. The demo on this page runs in your browser and sends nothing anywhere."
+      ],
+      [
+        "What does it rewrite, and what does it leave to me?",
+        "Pure renames are rewritten: lifecycle and directive hooks, keyCode modifiers, `.sync`, `$scopedSlots`, transition classes, `@hook:` events and `productionTip`. Everything else gets a finding with the line, an explanation and the official guide. That is {fixable} of the {total} checks."
+      ],
+      [
+        "Does it support TypeScript, script setup and class components?",
+        "Yes. Single file components with `lang=\"ts\"`, TSX, Vue 2.7 `<script setup>` and vue-property-decorator class components are analyzed. Pug templates are skipped with a warning."
+      ],
+      [
+        "Can I use it from code?",
+        "Yes. `analyze(dir)` and `fix(dir)` work on a project, and `analyzeSource(code)` and `fixSource(code)` work on one file in memory, in Node or in the browser."
+      ]
+    ]
+  },
+  "footer": {
+    "tagline": "Migrate Vue 2 to Vue 3 with one command. Free and open source, MIT licensed.",
+    "made": "Made by",
+    "onGithub": "Alexandre Kohler on GitHub",
+    "onLinkedin": "Alexandre Kohler on LinkedIn",
+    "built": "Built with {monsoon}, {voodoo} and {glyphfox}.",
+    "guides": "Guides",
+    "project": "Project",
+    "more": "More from kwy404",
+    "issues": "Issues",
+    "contributing": "Contributing",
+    "bottom": "vueleap {version}, MIT licensed.",
+    "sitemap": "Sitemap"
+  },
+  "projects": {
+    "Monsoon": "Utility-first CSS with no build step.",
+    "Voodoo.js": "Reactive HTML with no build step.",
+    "glyphfox": "A big icon library for the web.",
+    "breakhound": "Find bugs in any JavaScript library.",
+    "graphemely": "Emoji safe string truncation.",
+    "numberparrot": "Parse localized numbers back.",
+    "edgegoat": "Edge case test inputs.",
+    "cookieowl": "Cookie consent for LGPD and GDPR.",
+    "installkite": "Make any website installable and offline.",
+    "a11ymedic": "Accessibility checks with the exact fix.",
+    "fontsketch": "Turn your handwriting into a font.",
+    "kastor": "The TypeScript ORM for almost every database."
+  },
+  "season": {
+    "mode": "{name} mode"
+  },
+  "lost": {
+    "title": "Page not found | vueleap",
+    "description": "This page does not exist.",
+    "alt": "Hop looks for a hopscotch square that is not there",
+    "kicker": "404",
+    "h1": "Hop missed this square",
+    "lead": "The page you are looking for leapt away or never existed. These guides are still on the court:",
+    "back": "Back to the court"
+  }
+}

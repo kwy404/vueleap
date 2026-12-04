@@ -75,17 +75,18 @@ function findDirective(node: ElementNode, name: string): DirectiveNode | undefin
 }
 
 export function scanTemplate(ctx: FileContext, root: RootNode | ElementNode): void {
-  for (const child of root.children) walk(ctx, child)
+  for (const child of root.children) walk(ctx, child, false)
 }
 
-function walk(ctx: FileContext, node: TemplateChildNode): void {
+function walk(ctx: FileContext, node: TemplateChildNode, inFor: boolean): void {
   if (node.type === INTERPOLATION) {
     checkExpression(ctx, node.content, true)
     return
   }
   if (node.type !== ELEMENT) return
-  checkElement(ctx, node)
-  for (const child of node.children) walk(ctx, child)
+  const looping = inFor || Boolean(findDirective(node, 'for'))
+  checkElement(ctx, node, looping)
+  for (const child of node.children) walk(ctx, child, looping)
 }
 
 function checkExpression(ctx: FileContext, exp: ExpressionNode | undefined, filtersAllowed: boolean): void {
@@ -140,7 +141,7 @@ function checkExpression(ctx: FileContext, exp: ExpressionNode | undefined, filt
   }
 }
 
-function checkElement(ctx: FileContext, node: ElementNode): void {
+function checkElement(ctx: FileContext, node: ElementNode, inFor = false): void {
   const props = node.props as Prop[]
   const vFor = findDirective(node, 'for')
   const vIf = findDirective(node, 'if')
@@ -182,6 +183,14 @@ function checkElement(ctx: FileContext, node: ElementNode): void {
 
   props.forEach((prop, index) => {
     if (prop.type === ATTRIBUTE) {
+      if (inFor && prop.name === 'ref' && prop.value?.content) {
+        ctx.report(
+          'ref-in-v-for',
+          prop.loc.start.offset,
+          prop.loc.end.offset,
+          `ref="${prop.value.content}" inside v-for no longer collects an array in $refs: bind a function ref instead.`,
+        )
+      }
       checkAttribute(ctx, node, prop)
       return
     }

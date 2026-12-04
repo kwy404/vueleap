@@ -330,6 +330,11 @@ class ScriptScanner {
     if (name === 'directive' && second?.type === 'ObjectExpression') this.directives.add(second)
     if (!isVue) return
     if (name === 'component' && second?.type === 'ObjectExpression') this.components.add(second)
+    if (name === 'component' && isFunctionLike(second)) {
+      this.report('async-components', second as AnyNode, `${callee.object.type === 'Identifier' ? callee.object.name : 'Vue'}.component() with a function is an async component in Vue 2: wrap the loader in defineAsyncComponent().`, {
+        compatFlags: ['COMPONENT_ASYNC'],
+      })
+    }
     if ((name === 'extend' || name === 'mixin') && first?.type === 'ObjectExpression') this.components.add(first)
   }
 
@@ -522,6 +527,18 @@ class ScriptScanner {
     return undefined
   }
 
+  /** A bare function in `components` is a Vue 2 async component, which Vue 3 treats as a functional one. */
+  private checkAsyncComponents(map: t.ObjectExpression): void {
+    for (const entry of map.properties) {
+      if (entry.type !== 'ObjectProperty' && entry.type !== 'ObjectMethod') continue
+      const name = keyName(entry)
+      if (!name || !isFunctionLike(unwrap(memberValue(entry)))) continue
+      this.report('async-components', entry.key, `Component "${name}" is a bare function, which Vue 2 treats as an async component: wrap the loader in defineAsyncComponent().`, {
+        compatFlags: ['COMPONENT_ASYNC'],
+      })
+    }
+  }
+
   private checkComponent(node: t.ObjectExpression): void {
     const names = new Set(node.properties.map((m) => keyName(m)).filter(Boolean))
     const members = node.properties.filter((m): m is ObjectMember => m.type === 'ObjectProperty' || m.type === 'ObjectMethod')
@@ -577,6 +594,9 @@ class ScriptScanner {
               this.report('render-function-h', param, `render(${param.type === 'Identifier' ? param.name : 'h'}) no longer receives h: import { h } from 'vue' and update the VNode props format.`)
             }
           }
+          break
+        case 'components':
+          if (value.type === 'ObjectExpression') this.checkAsyncComponents(value)
           break
         case 'directives':
           if (value.type === 'ObjectExpression') {

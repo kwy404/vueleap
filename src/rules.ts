@@ -226,6 +226,30 @@ export const RULES: readonly RuleMeta[] = [
       'A component used with `v-model` now receives `modelValue` and must emit `update:modelValue`. The `value` prop, the `input` event and the `model` option no longer apply.',
   },
   {
+    id: 'async-components',
+    title: 'Async components need defineAsyncComponent',
+    severity: 'error',
+    category: 'script',
+    docs: `${GUIDE}async-components`,
+    compatFlags: ['COMPONENT_ASYNC'],
+    fixable: false,
+    effort: 0.5,
+    description:
+      "A bare function such as `() => import('./Chart.vue')` in `components` or `Vue.component` was an async component. Vue 3 treats it as a functional component, so wrap the loader: `defineAsyncComponent(() => import('./Chart.vue'))`.",
+  },
+  {
+    id: 'ref-in-v-for',
+    title: 'ref inside v-for no longer fills an array',
+    severity: 'warning',
+    category: 'template',
+    docs: `${GUIDE}array-refs`,
+    compatFlags: [],
+    fixable: false,
+    effort: 0.5,
+    description:
+      'In Vue 3 a plain `ref="item"` inside `v-for` keeps only the last element instead of an array in `$refs`. Bind a function ref (`:ref="(el) => items.push(el)"`) and read the list from there.',
+  },
+  {
     id: 'sync-modifier',
     title: '.sync is replaced by v-model:prop',
     severity: 'error',

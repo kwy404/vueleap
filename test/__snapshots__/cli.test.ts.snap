@@ -6,6 +6,7 @@ import { configureCompat } from 'vue'
 
 configureCompat({
   MODE: 3,
+  COMPONENT_ASYNC: true,
   CUSTOM_DIR: true,
   GLOBAL_DELETE: true,
   GLOBAL_EXTEND: true,

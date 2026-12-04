@@ -104,3 +104,48 @@ describe('fixSource', () => {
     }
   })
 })
+
+describe('async components and refs in v-for', () => {
+  const code = `<template>
+  <ul>
+    <li v-for="row in rows" :key="row.id" ref="rows">{{ row.name }}</li>
+    <li ref="footer">kept</li>
+  </ul>
+</template>
+
+<script>
+export default {
+  props: ['rows'],
+  components: {
+    ChartPanel: () => import('./ChartPanel.vue'),
+    StaticBadge: { render: (h) => h('b') },
+  },
+}
+</script>
+`
+
+  it('flags a bare loader function in components and a ref inside v-for', () => {
+    const { findings } = analyzeSource(code, { filename: 'List.vue' })
+    const asyncFindings = findings.filter((f) => f.ruleId === 'async-components')
+    expect(asyncFindings).toHaveLength(1)
+    expect(asyncFindings[0].message).toContain('ChartPanel')
+    expect(asyncFindings[0].compatFlags).toEqual(['COMPONENT_ASYNC'])
+    const refs = findings.filter((f) => f.ruleId === 'ref-in-v-for')
+    expect(refs).toHaveLength(1)
+    expect(refs[0].line).toBe(3)
+  })
+
+  it('flags Vue.component with a function but not with an options object', () => {
+    const source = `import Vue from 'vue'
+Vue.component('lazy-map', () => import('./LazyMap.vue'))
+Vue.component('plain-map', { props: ['a'] })
+`
+    const { findings } = analyzeSource(source, { filename: 'register.js' })
+    expect(findings.filter((f) => f.ruleId === 'async-components').map((f) => f.line)).toEqual([2])
+  })
+
+  it('does not flag a ref outside v-for', () => {
+    const { findings } = analyzeSource('<template><div ref="box"><p>x</p></div></template>', { filename: 'Box.vue' })
+    expect(findings.some((f) => f.ruleId === 'ref-in-v-for')).toBe(false)
+  })
+})

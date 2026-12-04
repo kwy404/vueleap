@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-04
+
+### Added
+
+- Rule `async-components`: a bare function such as `() => import('./Chart.vue')` in `components` or in `Vue.component` was an async component in Vue 2. Vue 3 treats it as a functional component, so vueleap reports it and points to `defineAsyncComponent`. Compat flag `COMPONENT_ASYNC`.
+- Rule `ref-in-v-for`: a plain `ref="item"` inside `v-for` no longer fills an array in `$refs`. vueleap reports it and points to function refs.
+- The website is now available in English, Portuguese, Spanish and Japanese, including the live demo and the rules reference. The READMEs have a translation for each language in `i18n/`.
+
+### Changed
+
+- The website has a new design, with the fonts hosted on the site itself and the check scripts `npm run docs:check` and `npm run check:i18n`.
+- vueleap now has 43 checks.
+- CI also runs on Node 24 and uses the current `actions/checkout` and `actions/setup-node` majors.
+
 ## [1.1.0] - 2026-10-16
 
 ### Added

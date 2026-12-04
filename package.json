@@ -1,6 +1,6 @@
 {
   "name": "vueleap",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Find what breaks when a Vue 2 app moves to Vue 3, apply the safe fixes and get the @vue/compat flags it needs.",
   "keywords": [
     "vue",
@@ -53,7 +53,7 @@
     "test": "vitest run",
     "test:update": "vitest run -u",
     "prepublishOnly": "npm run build && npm test",
-    "docs:build": "npm run build && node scripts/render-assets.mjs && node scripts/build-live.mjs && node scripts/fonts.mjs && node site/build.mjs && node scripts/highlight-docs.mjs",
+    "docs:build": "npm run build && node scripts/render-assets.mjs && node scripts/build-live.mjs && node scripts/fonts.mjs && node site/build.mjs && node scripts/highlight-docs.mjs && node scripts/cards.mjs",
     "docs:png": "bash scripts/render-png.sh",
     "docs:highlight": "node scripts/highlight-docs.mjs",
     "docs:fonts": "node scripts/fonts.mjs",

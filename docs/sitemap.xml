@@ -1,9 +1,229 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kwy404.github.io/vueleap/</loc><lastmod>2026-10-15</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html</loc><lastmod>2026-10-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html</loc><lastmod>2026-10-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kwy404.github.io/vueleap/vue-compat-build-flags.html</loc><lastmod>2026-10-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kwy404.github.io/vueleap/v-model-changes-vue-3.html</loc><lastmod>2026-10-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kwy404.github.io/vueleap/report-example.html</loc><lastmod>2026-10-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kwy404.github.io/vueleap/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/pt/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/es/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/ja/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/pt/migrate-vue-2-to-vue-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/es/migrate-vue-2-to-vue-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/ja/migrate-vue-2-to-vue-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/migrate-vue-2-to-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/migrate-vue-2-to-vue-3.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/pt/vue-3-breaking-changes-checklist.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/es/vue-3-breaking-changes-checklist.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/ja/vue-3-breaking-changes-checklist.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/vue-3-breaking-changes-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/vue-3-breaking-changes-checklist.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/vue-compat-build-flags.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/vue-compat-build-flags.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/pt/vue-compat-build-flags.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/vue-compat-build-flags.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/es/vue-compat-build-flags.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/vue-compat-build-flags.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/ja/vue-compat-build-flags.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/vue-compat-build-flags.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/vue-compat-build-flags.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/v-model-changes-vue-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/v-model-changes-vue-3.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/pt/v-model-changes-vue-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/v-model-changes-vue-3.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/es/v-model-changes-vue-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/v-model-changes-vue-3.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/ja/v-model-changes-vue-3.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/vueleap/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/vueleap/pt/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/vueleap/es/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/vueleap/ja/v-model-changes-vue-3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/vueleap/v-model-changes-vue-3.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/vueleap/report-example.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

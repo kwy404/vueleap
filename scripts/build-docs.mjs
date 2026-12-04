@@ -267,7 +267,7 @@ function topBar(slug) {
 <div class="navbar-end">
 <button type="button" class="search-btn" @click="$refs.palette.showModal()" v-hotkey="mod+k" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search">${ui('search', 16)}<span class="search-label">Search</span><span class="search-keys" aria-hidden="true"><kbd class="kbd kbd-xs">Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span></button>
 <a class="icon-btn" href="${REPO}" aria-label="vueleap on GitHub">${BRAND.github}</a>
-<button type="button" class="icon-btn theme-btn" v-theme-toggle.cycle aria-label="Color theme: system, light or dark" title="Color theme">${ui('system').replace('ui-icon', 'ui-icon ti ti-system')}${ui('sun').replace('ui-icon', 'ui-icon ti ti-light')}${ui('moon').replace('ui-icon', 'ui-icon ti ti-dark')}</button>
+<button type="button" class="icon-btn theme-btn" v-theme-toggle aria-label="Switch between light and dark theme" title="Light or dark theme">${ui('system').replace('ui-icon', 'ui-icon ti ti-system')}${ui('sun').replace('ui-icon', 'ui-icon ti ti-light')}${ui('moon').replace('ui-icon', 'ui-icon ti ti-dark')}</button>
 <details class="navbar-mobile"><summary class="navbar-burger" aria-label="Menu"></summary><nav class="navbar-mobile-panel" aria-label="Mobile">${links}</nav></details>
 </div>
 ${searchDialog()}

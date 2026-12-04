@@ -86,8 +86,8 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
 .search-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 8px 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted-foreground); font-size: .875rem; cursor: pointer; }
 .search-btn:hover { border-color: color-mix(in oklab, var(--leaf) 50%, var(--border)); color: var(--foreground); }
 .search-keys { display: inline-flex; gap: 3px; }
-.theme-btn .ti { display: none; }
-.theme-btn:not([data-voodoo-theme-mode]) .ti-system, .theme-btn[data-voodoo-theme-mode="system"] .ti-system, .theme-btn[data-voodoo-theme-mode="light"] .ti-light, .theme-btn[data-voodoo-theme-mode="dark"] .ti-dark { display: block; }
+.theme-btn .ti, .theme-btn .ti-system { display: none; }
+.theme-btn[data-voodoo-theme="light"] .ti-light, .theme-btn[data-voodoo-theme="dark"] .ti-dark, .theme-btn:not([data-voodoo-theme]) .ti-light { display: block; }
 @media (max-width: 1023.98px) {
   .topbar .navbar-nav { display: none; }
   .topbar .navbar-mobile { display: block; }

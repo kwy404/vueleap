@@ -194,8 +194,8 @@
       if (!hop || !cells[index]) return
       var c = cells[index].getBoundingClientRect()
       var h = holder.getBoundingClientRect()
-      var x = c.left - h.left + (c.width - hop.offsetWidth) / 2
-      var y = c.top - h.top + c.height - hop.offsetHeight * 0.78
+      var x = c.left - h.left + c.width - hop.offsetWidth * 0.8
+      var y = c.top - h.top + c.height - hop.offsetHeight * 0.92
       hop.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'
     }
     var update = function () {

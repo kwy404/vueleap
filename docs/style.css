@@ -730,3 +730,13 @@ body.vl-body {
 .hp-leg, .hp-leg-far, .hp-arm, .hp-arm-far { stroke-linecap: round; }
 .gf-secondary { opacity: .45; }
 .ed-ic { flex: none; }
+.vl-points { list-style: disc; }
+.vl-prose ul { list-style: disc; }
+.vl-prose ol { list-style: decimal; }
+.vl-celllabel { overflow-wrap: normal; word-break: keep-all; hyphens: none; letter-spacing: .02em; }
+@media (min-width: 1000px) {
+  .vl-journey-body { grid-template-columns: 13.6rem minmax(0, 1fr); }
+  .vl-grid { grid-template-columns: repeat(4, 3.2rem); width: 12.8rem; }
+  .vl-celllabel { font-size: .6rem; }
+  .vl-route-hop { width: 72px; height: 54px; }
+}

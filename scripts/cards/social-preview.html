@@ -1,52 +1,127 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>vueleap card</title>
+<html lang="en" data-theme="light" style="color-scheme: only light"><head><meta charset="utf-8"><title>vueleap card</title>
+<link rel="stylesheet" href="../../docs/fonts/fonts.css">
+<link rel="stylesheet" href="../../docs/style.css">
 <style>
-html,body{margin:0;width:1280px;height:640px;overflow:hidden}
-body{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;background:radial-gradient(circle at 18% 30%,#1d3b30 0,#0f1a17 45%,#0b1210 100%);color:#e6edf3;display:flex;align-items:center;justify-content:center}
-.wrap{display:flex;align-items:center;gap:38px;padding:0 64px}
-svg{width:512px;height:auto;flex:none}
-h1{margin:0;font-size:118px;letter-spacing:-.03em;line-height:1}
-h1 span{color:#42b883}
-p{margin:19px 0 0;white-space:nowrap;font-size:36px;color:#b8c7d1;line-height:1.3}
-code{display:inline-block;margin-top:32px;font:600 31px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#42b88322;border:2px solid #42b88388;color:#7ee2b8;border-radius:12px;padding:10px 20px}
-.url{margin-top:26px;font-size:23px;color:#7d919e}
+html, body { box-sizing: border-box; margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+body { display: grid; grid-template-columns: minmax(0, 1fr) 512px; align-items: center; gap: 23px; padding: 0 53px; background: var(--c-pave); }
+.card-copy { min-width: 0; }
+.card-brand { display: flex; align-items: center; gap: 14px; font: 400 34px var(--font-display); }
+.card-brand b { color: var(--c-pink); font-weight: 400; }
+.card-h1 { margin: 25px 0 0; font: 400 87px/1 var(--font-display); letter-spacing: -.015em; color: var(--c-ink); }
+.card-h1 span { display: inline-block; margin-top: 8px; padding: 0 .2em .04em; background: var(--c-pink); color: #fff; border: 4px solid var(--c-line); border-radius: .24em; box-shadow: 6px 7px 0 var(--c-line); transform: rotate(-1.6deg); }
+.card-sub { margin: 29px 0 0; font: 500 29px/1.3 var(--font-text); color: var(--c-soft); max-width: 22em; }
+.card-cmd { display: inline-block; margin-top: 27px; padding: 10px 22px; border: 3px solid var(--c-line); border-radius: 14px; background: var(--c-raised); font: 600 27px var(--font-mono); box-shadow: 4px 5px 0 var(--c-line); }
+.vl-court { width: 100%; max-width: 100%; height: auto; }
 </style></head>
-<body><div class="wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="hop-title">
-  <title id="hop-title">Hop, the vueleap frog, leaping from a lily pad marked 2 to a lily pad marked 3</title>
-  <path d="M100 214 C 140 52, 262 52, 302 214" fill="none" stroke="#42b883" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14" opacity=".6"/>
-  <path d="M96 246 L161.2 235.3 A72 25 0 1 0 167.7 243.8 Z" fill="#2c8c63"/>
-  <path d="M304 246 L238.8 235.3 A72 25 0 1 1 232.3 243.8 Z" fill="#2c8c63"/>
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="28" fill="#ffffff" text-anchor="middle">
-    <text x="92" y="256">2</text>
-    <text x="308" y="256">3</text>
-  </g>
-  <g transform="rotate(9 205 130)">
-  <g stroke-linecap="round" fill="none">
-    <path d="M170 140 Q 142 148 120 176" stroke="#2c8c63" stroke-width="14"/>
-    <path d="M226 146 Q 244 158 250 176" stroke="#2c8c63" stroke-width="11"/>
-    <path d="M178 150 Q 152 170 136 198" stroke="#42b883" stroke-width="16"/>
-    <path d="M238 138 Q 260 144 272 164" stroke="#42b883" stroke-width="12"/>
-  </g>
-  <g fill="#2c8c63">
-    <circle cx="113" cy="178" r="6"/><circle cx="119" cy="186" r="6"/><circle cx="110" cy="170" r="5"/>
-    <circle cx="248" cy="184" r="5"/><circle cx="256" cy="181" r="5"/>
-  </g>
-  <g fill="#42b883">
-    <circle cx="128" cy="202" r="7"/><circle cx="137" cy="208" r="7"/><circle cx="125" cy="193" r="6"/>
-    <circle cx="271" cy="172" r="6"/><circle cx="280" cy="167" r="6"/>
-    <ellipse cx="205" cy="122" rx="60" ry="44"/>
-    <circle cx="178" cy="82" r="22"/>
-    <circle cx="232" cy="82" r="22"/>
-  </g>
-  <ellipse cx="205" cy="138" rx="36" ry="22" fill="#ffffff" opacity=".28"/>
-  <circle cx="178" cy="82" r="14" fill="#ffffff"/>
-  <circle cx="232" cy="82" r="14" fill="#ffffff"/>
-  <circle cx="182" cy="83" r="7" fill="#213547"/>
-  <circle cx="236" cy="83" r="7" fill="#213547"/>
-  <circle cx="184.5" cy="80" r="2.4" fill="#ffffff"/>
-  <circle cx="238.5" cy="80" r="2.4" fill="#ffffff"/>
-  <path d="M184 116 Q 205 134 226 116" fill="none" stroke="#213547" stroke-width="4.5" stroke-linecap="round"/>
-  </g>
+<body>
+<div style="position:absolute;width:0;height:0;overflow:hidden"><svg class="vl-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>
+<filter id="vl-chalk" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.7 1.32" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+<linearGradient id="vl-hop-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hop-1)"/><stop offset="1" style="stop-color:var(--hop-2)"/></linearGradient>
+<linearGradient id="vl-hop-leg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hop-2)"/><stop offset="1" style="stop-color:var(--hop-3)"/></linearGradient>
+<radialGradient id="vl-glow" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c-glow);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--c-glow);stop-opacity:0"/></radialGradient>
+<symbol id="i-scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></g></symbol>
+<symbol id="i-understand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><circle cx="11" cy="13" r="2.5"/><path d="M13 15l2.5 2.5"/></g></symbol>
+<symbol id="i-fix" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.94 17.94L11.44 10.44A4.5 4.5 0 0 1 17.44 4.44L14.79 7.09L16.91 9.21L19.56 6.56A4.5 4.5 0 0 1 13.56 12.56L6.06 20.06A1.5 1.5 0 0 1 3.94 17.94Z"/></g></symbol>
+<symbol id="i-compat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10v4a5 5 0 0 1-10 0Z"/><path d="M9 8V3"/><path d="M15 8V3"/><path d="M12 17v5"/></g></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4c2.33-1.3 4.67-1.3 7 0s4.67 1.3 7 0v10c-2.33 1.3-4.67 1.3-7 0s-4.67-1.3-7 0Z"/><path d="M5 4v18"/></g></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></g></symbol>
+<symbol id="i-checklist" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5l1.5 1.5 3-3"/><path d="M3 12l1.5 1.5 3-3"/><rect x="3.5" y="16.5" width="4" height="4" rx="1"/><path d="M11 5.5h10"/><path d="M11 12h10"/><path d="M11 18.5h10"/></g></symbol>
+<symbol id="i-vmodel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-1"/></g></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M8 9h3"/><path d="M8 13h8"/><path d="M8 17h6"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></g></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5Q10.96 12.04 18 13Q10.96 13.96 10 21Q9.04 13.96 2 13Q9.04 12.04 10 5Z"/><path d="M19 2Q19.36 4.64 22 5Q19.36 5.36 19 8Q18.64 5.36 16 5Q18.64 4.64 19 2Z"/></g></symbol>
+<symbol id="i-ui-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l4 4"/><path d="M7.62 10.09A3.5 3.5 0 0 1 10.09 7.62"/></g></symbol>
+<symbol id="i-ui-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></g></symbol>
+<symbol id="i-ui-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></g></symbol>
+<symbol id="i-ui-system" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></g></symbol>
+<symbol id="i-ui-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></g></symbol>
+<symbol id="i-ui-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></g></symbol>
+<symbol id="i-ui-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></g></symbol>
+<symbol id="i-ui-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></g></symbol>
+<symbol id="i-ui-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></g></symbol>
+<symbol id="i-ui-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3"/><path d="M12 15h6"/></g></symbol>
+<symbol id="i-ui-lang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></g></symbol>
+<symbol id="i-ui-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></g></symbol>
+<symbol id="i-ui-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g></symbol>
+<symbol id="i-ui-package" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M12 2l9 5-9 5-9-5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></g></symbol>
+<symbol id="i-ui-reset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.54 5.49A8.5 8.5 0 1 0 14.91 4.01"/><path d="M19.34 3.23L14.91 4.01L15.69 8.44"/></g></symbol>
+<symbol id="i-ui-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M13.91 4.2L21.7 17.7A2.2 2.2 0 0 1 19.8 21L4.2 21A2.2 2.2 0 0 1 2.3 17.7L10.09 4.2A2.2 2.2 0 0 1 13.91 4.2Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M13.91 4.2L21.7 17.7A2.2 2.2 0 0 1 19.8 21L4.2 21A2.2 2.2 0 0 1 2.3 17.7L10.09 4.2A2.2 2.2 0 0 1 13.91 4.2Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></g></symbol>
+<symbol id="i-ui-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle class="gf-secondary" cx="12" cy="12" r="10" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="10"/><path d="M12 7v5"/><path d="M12 16.5h.01"/></g></symbol>
+<symbol id="i-ui-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.11 17.79A9 9 0 1 0 3.84 8.2"/><path d="M8.33 7.8L3.84 8.2L3.45 3.71"/><path d="M12 7.5V12l3 2"/></g></symbol>
+<symbol id="i-brand-github" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></g></symbol>
+<symbol id="i-brand-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect class="gf-secondary" x="2" y="2" width="20" height="20" rx="3" fill="currentColor" stroke="none" opacity="0.3"/><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 7h.01M7 10.5V17"/><path d="M11.5 10.5V17m0-3.75a2.75 2.75 0 0 1 5.5 0V17"/></g></symbol>
+<symbol id="vl-hop" viewBox="0 0 200 150"><ellipse class="hp-shade" cx="104" cy="143" rx="62" ry="5"/>
+<path class="hp-leg-far" d="M72 104 38 134" fill="none" stroke="url(#vl-hop-leg)" stroke-width="9" stroke-linecap="round"/>
+<path class="hp-shoe" d="M24 130c4-5 12-5 18-1l5 7c1 3-1 5-4 5H22c-5 0-6-6 2-11z"/><path class="hp-sole" d="M20 142h26" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+<path class="hp-arm-far" d="M138 100 170 122" fill="none" stroke="url(#vl-hop-leg)" stroke-width="8" stroke-linecap="round"/>
+<path class="hp-body" d="M46 84C42 56 74 36 110 40c30 3 52 18 56 42 3 20-12 36-40 40-30 4-76-10-80-38z" fill="url(#vl-hop-body)"/>
+<path class="hp-belly" d="M70 108c22 12 58 12 80-4-4 12-24 20-48 18-16-1-28-6-32-14z"/>
+<path class="hp-back" d="M64 62c10-12 26-18 44-18" fill="none" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="hp-thigh" cx="72" cy="94" rx="27" ry="18" transform="rotate(-24 72 94)" fill="url(#vl-hop-leg)"/>
+<path class="hp-leg" d="M60 104 22 128" fill="none" stroke="url(#vl-hop-leg)" stroke-width="11" stroke-linecap="round"/>
+<path class="hp-shoe" d="M8 122c5-6 15-6 22-1l6 8c1 3-1 6-5 6H6c-6 0-7-8 2-13z"/><path class="hp-sole" d="M4 135h32" stroke-width="3.6" stroke-linecap="round" fill="none"/><path class="hp-lace" d="M16 121l4 4M21 119l4 4" stroke-width="1.6" stroke-linecap="round"/>
+<path class="hp-arm" d="M140 104 180 128" fill="none" stroke="url(#vl-hop-leg)" stroke-width="9" stroke-linecap="round"/>
+<circle class="hp-hand" cx="182" cy="130" r="6"/>
+<circle class="hp-eyebump" cx="140" cy="42" r="17"/><circle class="hp-eyebump" cx="166" cy="48" r="15"/>
+<circle class="hp-eye" cx="141" cy="42" r="12"/><circle class="hp-eye" cx="166" cy="48" r="11"/>
+<circle class="hp-pupil" cx="145" cy="43" r="6"/><circle class="hp-pupil" cx="169" cy="49" r="5.4"/>
+<circle class="hp-glint" cx="147.5" cy="40.5" r="2.2"/><circle class="hp-glint" cx="171" cy="46.5" r="2"/>
+<path class="hp-mouth" d="M150 82c10 8 24 6 34-4" fill="none" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="hp-cheek" cx="156" cy="80" rx="7" ry="4.5"/>
+<path class="hp-nostril" d="M182 66h2" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg></div>
+<div class="card-copy"><div class="card-brand"><svg class="vl-mark" viewBox="0 0 48 48" width="49" height="49" aria-hidden="true" focusable="false"><rect class="vl-mark-sq" x="3" y="3" width="42" height="42" rx="11"/><ellipse class="hp-bodyflat" cx="24" cy="29" rx="16" ry="11"/><circle class="hp-eyebump" cx="15" cy="17" r="8"/><circle class="hp-eyebump" cx="33" cy="17" r="8"/><circle class="hp-eye" cx="15" cy="17" r="5.4"/><circle class="hp-eye" cx="33" cy="17" r="5.4"/><circle class="hp-pupil" cx="16.4" cy="17.4" r="2.6"/><circle class="hp-pupil" cx="34.4" cy="17.4" r="2.6"/><path class="hp-mouth" d="M14 31c6 6 14 6 20 0" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg><span>vue<b>leap</b></span></div>
+<h1 class="card-h1">Paste Vue 2. <span>Get Vue 3.</span></h1>
+<p class="card-sub">Find what breaks, rewrite what is safe, point at the rest.</p>
+<code class="card-cmd">npx vueleap</code></div>
+<svg class="vl-court" viewBox="0 0 560 520" role="img" aria-label="A hopscotch court drawn in chalk with Hop the frog" data-court>
+<defs><clipPath id="vl-court-clip"><rect width="560" height="520" rx="26"/></clipPath></defs>
+<g clip-path="url(#vl-court-clip)">
+<rect class="vl-court-bg" width="560" height="520"/>
+<circle class="vl-court-glow" cx="400" cy="30" r="260" fill="url(#vl-glow)"/>
+<path class="vl-crack" d="M30 470c40-8 72 6 110-4M470 200c-24 22-14 56-44 78M60 120c26 16 18 44 52 54" fill="none"/>
+<path class="vl-joint" d="M0 330h560M0 120h560M120 0v520M440 0v520" />
+<g class="vl-court-art">
+<g class="vl-sq" data-sq="1" data-x="280" data-y="439.7" tabindex="-1">
+<path class="vl-sq-fill" d="M221 468L339 468L335 396.7L225 396.7Z"/>
+<path class="vl-chalkline" d="M221 468L339 468L335 396.7L225 396.7Z" filter="url(#vl-chalk)"/>
+<text class="vl-sqnum" x="280" y="427.7" text-anchor="middle" filter="url(#vl-chalk)">1</text>
+</g>
+<g class="vl-sq" data-sq="2" data-x="280" data-y="371" tabindex="-1">
+<path class="vl-sq-fill" d="M225 396.7L335 396.7L331 330.7L229 330.7Z"/>
+<path class="vl-chalkline" d="M225 396.7L335 396.7L331 330.7L229 330.7Z" filter="url(#vl-chalk)"/>
+<text class="vl-sqnum" x="280" y="359" text-anchor="middle" filter="url(#vl-chalk)">2</text>
+</g>
+<g class="vl-sq" data-sq="3" data-x="231" data-y="307.6" tabindex="-1">
+<path class="vl-sq-fill" d="M178 330.7L280 330.7L280 270L186.1 270Z"/>
+<path class="vl-chalkline" d="M178 330.7L280 330.7L280 270L186.1 270Z" filter="url(#vl-chalk)"/>
+<text class="vl-sqnum" x="231" y="295.6" text-anchor="middle" filter="url(#vl-chalk)">3</text>
+</g>
+<g class="vl-sq" data-sq="4" data-x="329" data-y="307.6" tabindex="-1">
+<path class="vl-sq-fill" d="M280 330.7L382 330.7L373.9 270L280 270Z"/>
+<path class="vl-chalkline" d="M280 330.7L382 330.7L373.9 270L280 270Z" filter="url(#vl-chalk)"/>
+<text class="vl-sqnum" x="329" y="295.6" text-anchor="middle" filter="url(#vl-chalk)">4</text>
+</g>
+<g class="vl-sq" data-sq="5" data-x="280" data-y="249.6" tabindex="-1">
+<path class="vl-sq-fill" d="M233 270L327 270L323 214.6L237 214.6Z"/>
+<path class="vl-chalkline" d="M233 270L327 270L323 214.6L237 214.6Z" filter="url(#vl-chalk)"/>
+<text class="vl-sqnum" x="280" y="237.6" text-anchor="middle" filter="url(#vl-chalk)">5</text>
+</g>
+<g class="vl-sq vl-heaven" data-sq="6" data-x="280" data-y="192.5" tabindex="-1">
+<path class="vl-sq-fill" d="M237 214.6A43 73 0 0 1 323 214.6Z"/>
+<path class="vl-chalkline" d="M237 214.6A43 73 0 0 1 323 214.6Z" filter="url(#vl-chalk)"/>
+<text class="vl-heaven-word" x="280" y="183" text-anchor="middle" filter="url(#vl-chalk)">HEAVEN</text>
+<path class="vl-sun" d="M240 171a40 40 0 0 1 80 0" fill="none" filter="url(#vl-chalk)"/>
+</g>
+<path class="vl-chalkline vl-startline" d="M88.9 481.4L471.1 481.4" filter="url(#vl-chalk)"/>
+<text class="vl-start" x="280" y="520.9" text-anchor="middle" filter="url(#vl-chalk)">START</text>
+</g>
+<path class="vl-rope" d="M452 392c34-34 70-6 62 38-6 30-48 40-84 18" fill="none" filter="url(#vl-chalk)"/><path class="vl-rope-handle" d="M446 392l-8 12M437 386l-8 12" /><g class="vl-stubs"><rect class="vl-stub s1" x="58" y="428" width="48" height="13" rx="4" transform="rotate(-14 58 428)"/><rect class="vl-stub s2" x="82" y="446" width="44" height="12" rx="4" transform="rotate(8 82 446)"/><rect class="vl-stub s3" x="40" y="454" width="38" height="11" rx="4" transform="rotate(-4 40 454)"/></g><g class="vl-marbles"><circle class="m1" cx="496" cy="478" r="9"/><circle class="m2" cx="518" cy="492" r="7"/><circle class="m3" cx="478" cy="498" r="6"/></g>
+<circle class="vl-pebble" cx="314" cy="373" r="7"/>
+<g class="vl-hopper" data-hopper transform="translate(280 514.9)"><g class="vl-hopper-in"><svg x="-46" y="-92" width="104" height="78" viewBox="0 0 200 150" aria-hidden="true"><use href="#vl-hop"></use></svg></g></g>
+</g>
+<rect class="vl-court-edge" width="560" height="520" rx="26" fill="none"/>
 </svg>
-
-<div><h1>vue<span>leap</span></h1><p>Find everything that breaks when<br>you migrate from Vue 2 to Vue 3</p><code>npx vueleap</code><div class="url">kwy404.github.io/vueleap</div></div></div></body></html>
+</body>
+</html>

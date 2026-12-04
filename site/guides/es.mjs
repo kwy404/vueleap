@@ -4,7 +4,7 @@ export default (c) => ({
   migrate: {
     nav: 'Guía de migración',
     title: 'Guía de migración | vueleap',
-    description: 'Actualiza una app Vue 2 en siete pasos: mide, cambia las herramientas, arranca con el build de migración, aplica las correcciones seguras, arregla el resto y quita el compat.',
+    description: 'Actualiza una app Vue 2 en siete pasos: mide, cambia las herramientas, usa el build de migración, aplica las correcciones seguras y quita el compat.',
     card: 'Toda la actualización en siete pasos, con el build de migración.',
     h1: 'Guía de migración',
     lede: 'La forma más segura es medir primero, ejecutar Vue 3 en modo de compatibilidad y luego quitar el comportamiento de Vue 2 pieza a pieza. Esta guía sigue el proceso oficial del <a href="https://v3-migration.vuejs.org/migration-build">build de migración</a> y usa vueleap para saber exactamente qué cambiar.',

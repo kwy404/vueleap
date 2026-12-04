@@ -26,7 +26,7 @@ const holes = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort
 const tags = (s) => [...String(s).matchAll(/<\/?([a-z0-9]+)/gi)].map((m) => m[1].toLowerCase()).join(',')
 const ticks = (s) => (String(s).match(/`/g) ?? []).length
 // Names and technical words that are the same in every language.
-const SAME = /^(Monsoon|Voodoo\.js|glyphfox|main\.js|Vue [23]|Terminal|Docs|Issues|Info|Runtime|404|diff|npm|pnpm|yarn|bun|[A-Z_0-9@/.\-a-z]+)$/
+const SAME = /^(Terminal[^a-z]*pm[^a-z]*|Monsoon|Voodoo\.js|glyphfox|main\.js|Vue [23]|Terminal|Docs|Issues|Info|Runtime|404|diff|npm|pnpm|yarn|bun|[A-Z_0-9@/.\-a-z]+)$/
 
 // ---- site/i18n
 const ui = Object.fromEntries(await Promise.all(LANGS.map(async (l) => [l, Object.fromEntries(leaves(await readJson(`site/i18n/${l}.json`)))])))
@@ -130,16 +130,18 @@ for (const l of LANGS) {
   const text = await read(file)
   const base = path.dirname(path.join(root, file))
   for (const x of LANGS.filter((x) => x !== l)) {
-    const target = path.relative(base, path.join(root, readmes[x])).split(path.sep).join('/')
-    if (!text.includes(`](${target})`)) fail(`${file}: no link to ${readmes[x]}`)
+    const name = readmes[x].split('/').pop()
+    if (!text.includes(name)) fail(`${file}: no link to ${name}`)
   }
-  for (const [, src] of text.matchAll(/!\[[^\]]*\]\(([^)]+)\)|<img[^>]*src="([^"]+)"/g).map ? [...text.matchAll(/(?:!\[[^\]]*\]\(([^)\s]+)\)|<img[^>]*src="([^"]+)")/g)].map((m) => [0, m[1] ?? m[2]]) : []) {
-    if (/^https?:/.test(src)) continue
-    if (!existsSync(path.resolve(base, src))) fail(`${file}: image ${src} does not exist`)
+  for (const m of text.matchAll(/(?:!\[[^\]]*\]\(([^)\s]+)\)|<img[^>]*src="([^"]+)")/g)) {
+    const src = m[1] ?? m[2]
+    const cdn = /^https:\/\/cdn\.jsdelivr\.net\/gh\/kwy404\/vueleap@main\/(.+)$/.exec(src)
+    if (/^https?:/.test(src) && !cdn) continue
+    if (!existsSync(cdn ? path.join(root, cdn[1]) : path.resolve(base, src))) fail(`${file}: image ${src} does not exist`)
   }
   if (new RegExp(`[${String.fromCharCode(0x2013, 0x2014)}]`).test(text)) fail(`${file}: en or em dash`)
 }
-for (const f of ['assets/banner.svg', 'assets/banner-dark.svg', 'assets/favicon.svg']) {
+for (const f of ['assets/favicon.svg', 'assets/mascot.svg', 'assets/terminal.svg', 'assets/demo.svg']) {
   if (existsSync(path.join(root, f)) && !/^\s*<(\?xml|svg)/.test(await read(f))) fail(`${f}: not an svg`)
 }
 

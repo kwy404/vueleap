@@ -29,7 +29,7 @@ ${c.code('bash', 'npx vueleap --fix           # プレビュー\nnpx vueleap --f
 <h2>5. 残りをルールごとに修正する</h2>
 <ol>
 <li><code>new Vue()</code> を <code>createApp()</code> に置き換え、<code>Vue.use</code>、<code>Vue.component</code>、<code>Vue.directive</code>、<code>Vue.prototype</code> をアプリインスタンスに移します。</li>
-<li><a href="https://v3-migration.vuejs.org/breaking-changes/filters">フィルター</a>をメソッド呼び出しに変え(例: <code>{{ price | currency }}</code> を <code>{{ currency(price) }}</code> に)、<code>$on</code> と <code>$off</code> で作った<a href="https://v3-migration.vuejs.org/breaking-changes/events-api">イベントバス</a>を、小さなエミッター、props と emits、またはストアに置き換えます。</li>
+<li><a href="https://v3-migration.vuejs.org/breaking-changes/filters">フィルター</a>をメソッド呼び出しに変え(例: <code>{{ price | currency }}</code> を <code>{{ currency(price) }}</code> に)、<a href="https://v3-migration.vuejs.org/breaking-changes/events-api">イベントバス</a>(<code>$on</code> と <code>$off</code> で作ったもの)を、小さなエミッター、props と emits、またはストアに置き換えます。</li>
 <li><a href="${c.link('v-model-changes-vue-3.html')}">v-model</a> を使うコンポーネントを <code>modelValue</code> と <code>update:modelValue</code> に更新します。</li>
 <li><code>components</code> 内の <code>() =&gt; import('./Chart.vue')</code> のような遅延読み込みコンポーネントを <a href="https://v3-migration.vuejs.org/breaking-changes/async-components"><code>defineAsyncComponent</code></a> で包み、<code>v-for</code> 内の単純な <code>ref</code> を<a href="https://v3-migration.vuejs.org/breaking-changes/array-refs">関数 ref</a> に置き換えます。</li>
 <li>render 関数は <code>vue</code> から <code>h</code> をインポートするように書き換え、<code>$listeners</code> と <code>$children</code> を置き換えます。</li>
@@ -102,6 +102,6 @@ ${c.compare('js', c.vmModelBefore, c.vmModelAfter, ['MyCheckbox.js', 'MyCheckbox
 ${c.compare('vue', c.vmSyncBefore, c.vmSyncAfter, ['Editor.vue', 'Editor.vue'])}
 <p>子は引き続き <code>update:title</code> を emit するので、この書き換えは安全で、<code>npx vueleap --fix</code> が自動で適用します。コンポーネントは、引数ごとに 1 つずつ、複数の <code>v-model</code> バインディングを受け付けられるようになりました。</p>
 <h2>vueleap の検出方法</h2>
-<p>vueleap は、<code>value</code> prop を宣言して <code>input</code> を emit するコンポーネント、<code>model</code> オプションを持つコンポーネント(ルール <code>component-v-model</code>、互換フラグ <code>COMPONENT_V_MODEL</code>)、すべての <code>.sync</code> 修飾子(ルール <code>sync-modifier</code>、互換フラグ <code>COMPILER_V_BIND_SYNC</code>)を報告します。<code>.sync</code> は自動で書き換えられます。</p>`,
+<p>vueleap は、<code>value</code> prop を宣言して <code>input</code> を emit するコンポーネント、<code>model</code> オプションを持つコンポーネント(ルール <code>component-v-model</code>、互換フラグ <code>COMPONENT_V_MODEL</code>)、すべての <code>.sync</code> 修飾子(ルール <code>sync-modifier</code>、互換フラグ <code>COMPILER_V_BIND_SYNC</code>)を報告します。こちらは自動で書き換えられます。</p>`,
   },
 })

@@ -49,7 +49,7 @@ const diffLines = (source) => ({
 
 const LABELS = {}
 const labelsFor = async (lang) => (LABELS[lang] ??= JSON.parse(await fs.readFile(path.join(root, 'site/i18n', `${lang.split('-')[0] === 'pt' ? 'pt' : lang.split('-')[0]}.json`), 'utf8')).common)
-const fill = (text, vars) => text.replace(/{(w+)}/g, (m, k) => (k in vars ? vars[k] : m))
+const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m))
 
 function highlight(source, lang, id, label) {
   const shell = lang === 'bash'
@@ -73,7 +73,7 @@ for (const name of (await fs.readdir(docs)).sort()) {
 let total = 0
 for (const file of pages) {
   const html = await fs.readFile(file, 'utf8')
-  const pageLang = /<html lang="([w-]+)"/.exec(html)?.[1] ?? 'en'
+  const pageLang = /<html lang="([\w-]+)"/.exec(html)?.[1] ?? 'en'
   const L = await labelsFor(pageLang)
   const copyLabels = { copy: L.copy, copied: L.copied, aria: L.copyCode }
   let counter = 0

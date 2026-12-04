@@ -18,7 +18,12 @@ const SYMBOLS = new RegExp(`[${String.fromCharCode(0xa9, 0xae, 0x2122)}]`, 'g')
 const errors = []
 const warnings = []
 
-const pages = (await fs.readdir(docs)).filter((f) => f.endsWith('.html'))
+// Pages of every language: docs/*.html and docs/<lang>/*.html (names are relative to docs/).
+const LANGS = ['pt', 'es', 'ja']
+const pages = [
+  ...(await fs.readdir(docs)).filter((f) => f.endsWith('.html')),
+  ...(await Promise.all(LANGS.map(async (l) => (await fs.readdir(path.join(docs, l))).filter((f) => f.endsWith('.html')).map((f) => `${l}/${f}`)))).flat(),
+]
 const html = Object.fromEntries(await Promise.all(pages.map(async (p) => [p, await fs.readFile(path.join(docs, p), 'utf8')])))
 const idsOf = (source) => new Set([...source.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))
 const ids = Object.fromEntries(pages.map((p) => [p, idsOf(html[p])]))
@@ -36,8 +41,9 @@ for (const page of pages) {
       errors.push(`${page}: ${attr}="${raw}" points outside the site`)
       continue
     }
-    file = file.replace(/^\.\//, '')
-    const target = file === '' ? (raw.startsWith('#') ? page : 'index.html') : file
+    // Relative links resolve against the folder of the page.
+    if (!raw.startsWith(BASE) && file !== '') file = path.posix.normalize(path.posix.join(path.posix.dirname(page), file))
+    const target = file === '' ? (raw.startsWith('#') ? page : 'index.html') : file === '.' || file === './' ? 'index.html' : file.endsWith('/') ? `${file}index.html` : file
     if (!existsSync(path.join(docs, target))) {
       errors.push(`${page}: broken ${attr}="${raw}"`)
       continue
@@ -59,7 +65,13 @@ const textFiles = [
   path.join(root, 'assets/seasons/seasons.js'),
   path.join(root, 'assets/seasons/fx.js'),
   path.join(root, 'assets/seasons/seasons.css'),
-  ...['build-docs.mjs', 'highlight-docs.mjs', 'site-art.mjs', 'frame-parts.mjs', 'check-docs.mjs', 'render-assets.mjs'].map((f) => path.join(root, 'scripts', f)),
+  path.join(root, 'docs/lost.js'),
+  path.join(root, 'site/build.mjs'),
+  path.join(root, 'site/art.mjs'),
+  ...(await fs.readdir(path.join(root, 'site/i18n'))).filter((f) => f.endsWith('.json')).map((f) => path.join(root, 'site/i18n', f)),
+  ...(await fs.readdir(path.join(root, 'site/i18n/rules'))).map((f) => path.join(root, 'site/i18n/rules', f)),
+  ...(await fs.readdir(path.join(root, 'site/guides'))).map((f) => path.join(root, 'site/guides', f)),
+  ...['highlight-docs.mjs', 'fonts.mjs', 'frame-parts.mjs', 'check-docs.mjs', 'check-i18n.mjs', 'render-assets.mjs'].map((f) => path.join(root, 'scripts', f)),
 ]
 for (const file of textFiles) {
   const name = path.relative(root, file)
@@ -67,7 +79,7 @@ for (const file of textFiles) {
   if (DASHES.test(text)) errors.push(`${name}: en or em dash`)
   if (/\p{Extended_Pictographic}/u.test(text.replace(SYMBOLS, ''))) errors.push(`${name}: emoji`)
   for (const word of ['tailwind', 'bulma', 'materialize', 'foundation css', 'claude', 'chatgpt']) {
-    if (name.endsWith('check-docs.mjs')) continue
+    if (name.endsWith('check-docs.mjs') || name.endsWith('check-i18n.mjs')) continue
     if (text.toLowerCase().includes(word)) errors.push(`${name}: mentions "${word}"`)
   }
   if (!name.endsWith('check-docs.mjs') && /\bbootstrap\b/i.test(text.replace(/bootstrap-?vue[\w-]*/gi, ''))) warnings.push(`${name}: mentions bootstrap`)

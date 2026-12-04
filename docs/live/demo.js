@@ -18,6 +18,11 @@ function detect(code) {
 function init(root) {
   const $ = (sel) => root.querySelector(sel)
   const data = JSON.parse(document.getElementById('live-data').textContent)
+  const strings = JSON.parse(document.getElementById('vl-i18n').textContent)
+  const T = strings.try
+  const names = strings.rules
+  const nameOf = (f) => names[f.ruleId] || f.message
+  const fill = (text, vars) => String(text).replace(/{(w+)}/g, (m, k) => (k in vars ? String(vars[k]) : m))
   const examples = data.examples
   const input = $('[data-input]')
   const hlIn = $('[data-hl-in]')
@@ -49,16 +54,16 @@ function init(root) {
   }
 
   const paintInput = (code, findings) => {
-    hlIn.innerHTML = render(code, kindOf(filename), findingMarks(code, findings))
+    hlIn.innerHTML = render(code, kindOf(filename), findingMarks(code, findings, nameOf))
     gutIn.textContent = gutter(code)
     syncIn()
   }
 
   const paintOutput = (result) => {
-    const marks = result.changes.map((r) => ({ s: r.start, e: r.end, c: 'mk-new', t: 'Rewritten by vueleap' }))
-    hlOut.innerHTML = render(result.code, kindOf(filename), marks.concat(findingMarks(result.code, result.remaining)))
+    const marks = result.changes.map((r) => ({ s: r.start, e: r.end, c: 'mk-new', t: T.rewritten }))
+    hlOut.innerHTML = render(result.code, kindOf(filename), marks.concat(findingMarks(result.code, result.remaining, nameOf)))
     gutOut.textContent = gutter(result.code)
-    report.innerHTML = reportHtml(result, !input.value.trim())
+    report.innerHTML = reportHtml(result, !input.value.trim(), T, names, strings.common.guide)
     nameIn.textContent = filename
     nameOut.textContent = filename
     const ext = (/\.(\w+)$/.exec(filename) || ['', 'js'])[1]
@@ -91,16 +96,16 @@ function init(root) {
 
   const loadEngine = () => {
     if (!loading) {
-      setStatus('Loading vueleap into this page...', 'loading')
+      setStatus(T.loading, 'loading')
       loading = import('./engine.js').then(
         (mod) => {
           engine = mod
-          setStatus('Running in your browser. Nothing is uploaded.', 'live')
+          setStatus(T.live, 'live')
           return mod
         },
         () => {
           loading = null
-          setStatus('Could not load vueleap. Check the connection and edit again.', 'error')
+          setStatus(T.loadError, 'error')
         },
       )
     }
@@ -121,7 +126,7 @@ function init(root) {
       const result = mod.fixSource(code, options)
       show(slim(result, mod.analyzeSource(code, options).findings), true)
     } catch (error) {
-      setStatus(`vueleap stopped on this code: ${error.message}`, 'error')
+      setStatus(fill(T.stopped, { message: error.message }), 'error')
     }
   }
 
@@ -161,10 +166,10 @@ function init(root) {
     const label = copy.querySelector('span')
     const done = (text) => {
       label.textContent = text
-      setTimeout(() => { label.textContent = 'Copy' }, 1600)
+      setTimeout(() => { label.textContent = strings.common.copy }, 1600)
     }
-    if (navigator.clipboard) navigator.clipboard.writeText(last.code).then(() => done('Copied'), () => done('Press Ctrl+C'))
-    else done('Press Ctrl+C')
+    if (navigator.clipboard) navigator.clipboard.writeText(last.code).then(() => done(strings.common.copied), () => done(strings.common.pressCopy))
+    else done(strings.common.pressCopy)
   })
 
   // Jump from a finding to its line in the Vue 3 code.

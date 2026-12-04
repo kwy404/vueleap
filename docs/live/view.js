@@ -181,14 +181,17 @@ export function render(code, kind, marks = []) {
 /** Line numbers for a gutter. */
 export const gutter = (code) => Array.from({ length: lineStarts(code).length }, (_, i) => i + 1).join('\n')
 
-/** Marks for findings, positioned in `code`. */
-export function findingMarks(code, findings) {
+/**
+ * Marks for findings, positioned in `code`. `name` turns a finding into the text
+ * shown on hover (the page passes the rule title in its own language).
+ */
+export function findingMarks(code, findings, name = (f) => f.message) {
   const starts = lineStarts(code)
   return findings.map((f) => {
     const s = (starts[f.line - 1] ?? 0) + f.column - 1
     let e = (starts[f.endLine - 1] ?? 0) + f.endColumn - 1
     if (e <= s) e = Math.min(code.length, s + 1)
-    return { s, e, c: `mk-${f.severity}`, t: `${f.ruleId}: ${f.message}` }
+    return { s, e, c: `mk-${f.severity}`, t: `${f.ruleId}: ${name(f)}` }
   })
 }
 
@@ -207,38 +210,44 @@ export function slim(result, inputFindings) {
   }
 }
 
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
+const fill = (text, vars) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m))
 const CHECK = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 
-/** The summary and the two lists under the editors. `empty` is true for blank input. */
-export function reportHtml(data, empty = false) {
-  if (empty) return '<p class="live-empty">Paste a Vue 2 component, a script or a stylesheet into the Vue 2 editor. The Vue 3 version shows up as you type.</p>'
+/**
+ * The summary and the two lists under the editors. `empty` is true for blank input.
+ * `T` holds the strings of the page language (the "try" block of site/i18n)
+ * and `names` maps a rule id to its title in that language.
+ */
+export function reportHtml(data, empty, T, names, guideLabel) {
+  if (empty) return `<p class="live-empty">${esc(T.empty)}</p>`
   const flags = [...data.compat.runtime, ...data.compat.compiler]
   const fixed = data.fixed.length
   const left = data.remaining.length
+  const title = (f) => esc(names[f.ruleId] || f.message)
   const sum = `<div class="live-sum">
-<span class="sum-pill is-fixed"><b>${fixed}</b> rewritten</span>
-<span class="sum-pill is-left"><b>${left}</b> left for you</span>
-<span class="sum-pill"><b>${flags.length}</b> compat ${flags.length === 1 ? 'flag' : 'flags'}</span>
+<span class="sum-pill is-fixed">${fill(T.pillFixed, { n: fixed })}</span>
+<span class="sum-pill is-left">${fill(T.pillLeft, { n: left })}</span>
+<span class="sum-pill">${fill(flags.length === 1 ? T.pillFlag : T.pillFlags, { n: flags.length })}</span>
 </div>`
   if (!fixed && !left) {
-    const warn = data.warnings.length ? `<p class="live-warn">${esc(data.warnings[0])}</p>` : ''
-    return `${sum}<p class="live-clean">${CHECK} Nothing to change. As far as vueleap can tell, this code already runs on Vue 3.</p>${warn}`
+    const warn = data.warnings.length ? `<p class="live-warn">${esc(T.warn)}</p>` : ''
+    return `${sum}<p class="live-clean">${CHECK} ${esc(T.clean)}</p>${warn}`
   }
   const fixedItems = data.fixed
-    .map((f) => `<li class="li-fixed"><span class="li-ic">${CHECK}</span><span class="li-body"><span class="li-head"><code>${esc(f.ruleId)}</code><small>line ${f.line}</small></span><span class="li-msg">${esc(f.message)}</span></span></li>`)
+    .map((f) => `<li class="li-fixed"><span class="li-ic">${CHECK}</span><span class="li-body"><span class="li-head"><code>${esc(f.ruleId)}</code><small>${esc(T.line)} ${f.line}</small></span><span class="li-msg">${title(f)}</span></span></li>`)
     .join('')
   const leftItems = data.remaining
     .map(
       (f) =>
-        `<li class="li-left"><span class="sev-dot sev-${f.severity}" aria-label="${f.severity}"></span><span class="li-body"><span class="li-head"><button type="button" class="li-jump" data-line="${f.line}"><code>${esc(f.ruleId)}</code><small>line ${f.line}</small></button><a class="li-doc" href="${esc(f.docs)}">Guide</a></span><span class="li-msg">${esc(f.message)}</span></span></li>`,
+        `<li class="li-left"><span class="sev-dot sev-${f.severity}" role="img" aria-label="${esc(T.sev[f.severity] || f.severity)}"></span><span class="li-body"><span class="li-head"><button type="button" class="li-jump" data-line="${f.line}"><code>${esc(f.ruleId)}</code><small>${esc(T.line)} ${f.line}</small></button><a class="li-doc" href="${esc(f.docs)}">${esc(guideLabel)}</a></span><span class="li-msg">${title(f)}</span></span></li>`,
     )
     .join('')
   const flagLine = flags.length
-    ? `<p class="live-flags"><span>Until those are done, <code>@vue/compat</code> keeps this file running with</span>${flags.map((f) => `<code class="flag">${f}</code>`).join('')}</p>`
+    ? `<p class="live-flags"><span>${T.flagsLine}</span>${flags.map((f) => `<code class="flag">${f}</code>`).join('')}</p>`
     : ''
+  const count = (n, one, many) => fill(n === 1 ? one : many, { n })
   return `${sum}<div class="live-lists">
-<div class="live-col"><h3>${plural(fixed, 'change', 'changes')} rewritten for you</h3>${fixed ? `<ul class="live-list">${fixedItems}</ul>` : '<p class="live-none">Nothing in this file is a pure rename, so nothing was rewritten.</p>'}</div>
-<div class="live-col"><h3>${plural(left, 'change', 'changes')} left for you</h3>${left ? `<ul class="live-list">${leftItems}</ul>` : '<p class="live-none">Nothing left. This file is ready for Vue 3.</p>'}</div>
+<div class="live-col"><h3>${count(fixed, T.fixedOne, T.fixedMany)}</h3>${fixed ? `<ul class="live-list">${fixedItems}</ul>` : `<p class="live-none">${esc(T.noneFixed)}</p>`}</div>
+<div class="live-col"><h3>${count(left, T.leftOne, T.leftMany)}</h3>${left ? `<ul class="live-list">${leftItems}</ul>` : `<p class="live-none">${esc(T.noneLeft)}</p>`}</div>
 </div>${flagLine}`
 }

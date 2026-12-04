@@ -24,6 +24,7 @@ export function fileIcon(name) {
   return ICONS[key] ?? ICONS.js
 }
 
-export const copyButton = (id, title) =>
-  `<button type="button" class="code-copy" v-cloak v-copy-from="#${id}" v-copy-label="Copied" aria-label="Copy ${title}">` +
-  `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 4V1.5A1.5 1.5 0 0 1 5.5 0h7A1.5 1.5 0 0 1 14 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10v2.5A1.5 1.5 0 0 1 8.5 16h-7A1.5 1.5 0 0 1 0 14.5v-9A1.5 1.5 0 0 1 1.5 4H4Zm1.5 0h3A1.5 1.5 0 0 1 10 5.5v5h2.5V1.5h-7V4Zm-4 1.5v9h7v-9h-7Z"/></svg><span>Copy</span></button>`
+/** `labels` holds the translated words: { copy, copied, aria } where aria has a {what} hole. */
+export const copyButton = (id, what, labels = { copy: 'Copy', copied: 'Copied', aria: 'Copy {what}' }) =>
+  `<button type="button" class="code-copy" v-cloak v-copy-from="#${id}" v-copy-label="${labels.copied}" aria-label="${labels.aria.replace('{what}', what)}">` +
+  `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 4V1.5A1.5 1.5 0 0 1 5.5 0h7A1.5 1.5 0 0 1 14 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10v2.5A1.5 1.5 0 0 1 8.5 16h-7A1.5 1.5 0 0 1 0 14.5v-9A1.5 1.5 0 0 1 1.5 4H4Zm1.5 0h3A1.5 1.5 0 0 1 10 5.5v5h2.5V1.5h-7V4Zm-4 1.5v9h7v-9h-7Z"/></svg><span>${labels.copy}</span></button>`

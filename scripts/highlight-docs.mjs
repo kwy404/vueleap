@@ -4,7 +4,7 @@
 // with the file icon and name, line numbers and a copy button. Shell blocks get
 // a VS Code style integrated terminal frame instead.
 //
-// Idempotent: only plain blocks written by scripts/build-docs.mjs, shaped as
+// Idempotent: only plain blocks written by site/build.mjs, shaped as
 // <pre data-title="..."><code class="language-x">...</code></pre>, are
 // transformed. Running it twice changes nothing.
 //
@@ -47,6 +47,10 @@ const diffLines = (source) => ({
   },
 })
 
+const LABELS = {}
+const labelsFor = async (lang) => (LABELS[lang] ??= JSON.parse(await fs.readFile(path.join(root, 'site/i18n', `${lang.split('-')[0] === 'pt' ? 'pt' : lang.split('-')[0]}.json`), 'utf8')).common)
+const fill = (text, vars) => text.replace(/{(w+)}/g, (m, k) => (k in vars ? vars[k] : m))
+
 function highlight(source, lang, id, label) {
   const shell = lang === 'bash'
   const terminal = shell || lang === 'diff'
@@ -61,29 +65,36 @@ function highlight(source, lang, id, label) {
     .replace(' tabindex="0"', ` tabindex="0" aria-label="${label}"`)
 }
 
-let total = 0
+const pages = []
 for (const name of (await fs.readdir(docs)).sort()) {
-  if (!name.endsWith('.html') || name === 'report-example.html') continue
-  const file = path.join(docs, name)
+  if (name.endsWith('.html') && name !== 'report-example.html') pages.push(path.join(docs, name))
+  else if (['pt', 'es', 'ja'].includes(name)) for (const f of (await fs.readdir(path.join(docs, name))).sort()) if (f.endsWith('.html')) pages.push(path.join(docs, name, f))
+}
+let total = 0
+for (const file of pages) {
   const html = await fs.readFile(file, 'utf8')
+  const pageLang = /<html lang="([w-]+)"/.exec(html)?.[1] ?? 'en'
+  const L = await labelsFor(pageLang)
+  const copyLabels = { copy: L.copy, copied: L.copied, aria: L.copyCode }
   let counter = 0
   const output = html.replace(BLOCK, (_match, title, frame, givenId, lang, body) => {
     counter++
     const id = givenId || `code-${counter}`
-    const pre = highlight(unescapeHtml(body), lang, id, `${title} code`)
+    const what = (t) => fill(L.whatCode, { title: t })
+    const pre = highlight(unescapeHtml(body), lang, id, what(title))
     if (frame === 'bare') return pre
     if (lang === 'bash' || lang === 'diff') {
       return (
         `<figure class="window terminal" data-lang="${lang}">` +
         `<div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>` +
-        `<span class="panel-tab">Terminal</span><span class="panel-shell">${fileIcon('terminal')}<span>${title === 'Terminal' ? 'bash' : title}</span></span>` +
-        `${copyButton(id, lang === 'diff' ? 'diff' : 'command')}</div>${pre}</figure>`
+        `<span class="panel-tab">${L.terminal}</span><span class="panel-shell">${fileIcon('terminal')}<span>${title === 'Terminal' ? 'bash' : title}</span></span>` +
+        `${copyButton(id, lang === 'diff' ? L.whatDiff : L.whatCommand, copyLabels)}</div>${pre}</figure>`
       )
     }
     return (
       `<figure class="window" data-lang="${lang}">` +
       `<div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>` +
-      `<span class="win-tab is-static">${fileIcon(title)}<span>${title}</span></span>${copyButton(id, `${title} code`)}</div>` +
+      `<span class="win-tab is-static">${fileIcon(title)}<span>${title}</span></span>${copyButton(id, what(title), copyLabels)}</div>` +
       `${pre}</figure>`
     )
   })

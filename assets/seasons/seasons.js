@@ -37,6 +37,18 @@
     return null
   }
 
+  // Names and the "mode" phrase in the language of the page (html lang).
+  var LOCAL = {
+    pt: { newyear: 'Ano Novo', carnival: 'Carnaval', easter: 'Páscoa', valentine: 'Dia dos Namorados', junina: 'Festa Junina', halloween: 'Halloween', christmas: 'Natal', mode: 'Modo {name}' },
+    es: { newyear: 'Año Nuevo', carnival: 'Carnaval', easter: 'Pascua', valentine: 'San Valentín', junina: 'Fiesta de verano', halloween: 'Halloween', christmas: 'Navidad', mode: 'Modo {name}' },
+    ja: { newyear: 'お正月', carnival: 'カーニバル', easter: 'イースター', valentine: 'バレンタイン', junina: '夏祭り', halloween: 'ハロウィン', christmas: 'クリスマス', mode: '{name}モード' },
+  }
+  function modeText(id, lang, pageLang) {
+    var l = LOCAL[String(pageLang || '').slice(0, 2).toLowerCase()]
+    if (!l) return label(id, lang) + ' mode'
+    return l.mode.replace('{name}', l[id])
+  }
+
   function label(id, lang) {
     if (id === 'junina' && !/^pt-br/i.test(lang || '')) return 'Midsummer'
     return NAMES[id]
@@ -77,11 +89,12 @@
   apply()
 
   function chip() {
-    var name = label(id, lang)
+    var pageLang = doc.documentElement && doc.documentElement.getAttribute ? doc.documentElement.getAttribute('lang') : ''
+    var name = modeText(id, lang, pageLang)
     var el = doc.createElement('div')
     el.className = 'season-chip'
     el.setAttribute('data-for', id)
-    el.innerHTML = '<span class="season-chip-icon" aria-hidden="true"></span><span class="season-chip-text">' + name + ' mode</span><button type="button" class="season-switch" role="switch" aria-label="' + name + ' mode"></button>'
+    el.innerHTML = '<span class="season-chip-icon" aria-hidden="true"></span><span class="season-chip-text">' + name + '</span><button type="button" class="season-switch" role="switch" aria-label="' + name + '"></button>'
     var sw = el.querySelector('button')
     var sync = function () { sw.setAttribute('aria-checked', String(on)); el.classList.toggle('is-off', !on) }
     sw.addEventListener('click', function () {

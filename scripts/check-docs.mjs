@@ -36,6 +36,9 @@ for (const page of pages) {
     if (/^(https?:|mailto:|data:)/.test(raw)) continue
     checked++
     let [file, hash] = raw.split('#')
+    const query = file.split('?')[1]
+    file = file.split('?')[0]
+    if (/\.(js|css)$/.test(file) && !/^v=[0-9a-f]{10}$/.test(query ?? '')) errors.push(page + ': ' + raw + ' has no ?v= stamp')
     if (file.startsWith(BASE)) file = file.slice(BASE.length)
     else if (file.startsWith('/')) {
       errors.push(`${page}: ${attr}="${raw}" points outside the site`)

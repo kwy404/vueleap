@@ -71,6 +71,7 @@
   }
   var html = doc.documentElement
   var on = forced ? true : store.get() !== '1'
+  var version = ((doc.currentScript && doc.currentScript.src || '').match(/[?&]v=([0-9a-f]+)/) || [])[1]
   var base = (doc.currentScript && doc.currentScript.src || '').replace(/seasons\.js(\?.*)?$/, '')
   var fx = false
   // The particles need <body>, so they load from the chip, once the page is parsed.
@@ -81,7 +82,7 @@
     if (ready && on && !still && !fx && base) {
       fx = true
       var s = doc.createElement('script')
-      s.src = base + 'seasons/fx.js'
+      s.src = base + 'seasons/fx.js' + (version ? '?v=' + version : '')
       s.defer = true
       doc.head.appendChild(s)
     }

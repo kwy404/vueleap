@@ -13,6 +13,7 @@ import { promises as fs, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { transformWithEsbuild } from 'vite'
+import { createHash } from 'node:crypto'
 import { analyze, analyzeSource, compatSnippet, fixSource, formatPretty, planFixes, RULES, VERSION } from '../dist/index.js'
 import { findingMarks, gutter, kindOf, render, reportHtml, slim } from '../docs/live/view.js'
 import { copyButton, fileIcon } from '../scripts/frame-parts.mjs'
@@ -22,6 +23,16 @@ import { brandMark, courtScene, crack, heavenCloud, hop, icon, lostScene, sprite
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, '..')
 const docs = path.join(root, 'docs')
+
+// Cache busting: ten hex of a sha256 over every asset source, appended as ?v= to
+// each local script and stylesheet and to the relative imports of the scripts.
+const VERSIONED = ['docs/site.js', 'docs/lost.js', 'docs/style.css', 'docs/fonts/fonts.css', 'docs/live/demo.js', 'docs/live/view.js', 'docs/live/engine.js', 'assets/seasons/seasons.js', 'assets/seasons/fx.js', 'assets/seasons/seasons.css']
+const STAMP = /(\.js)\?v=[0-9a-f]{10}/g
+export const V = createHash('sha256')
+  .update(VERSIONED.map((f) => f + '\n' + readFileSync(path.join(root, f), 'utf8').replace(STAMP, '$1')).join('\n'))
+  .digest('hex')
+  .slice(0, 10)
+const stampImports = (code) => code.replace(/((?:from\s*|import\(\s*)['"]\.\/[\w.-]+\.js)(?:\?v=[0-9a-f]{10})?(['"])/g, '$1?v=' + V + '$2')
 
 export const LANGS = ['en', 'pt', 'es', 'ja']
 const SITE = 'https://kwy404.github.io/vueleap/'
@@ -269,7 +280,7 @@ async function buildLanguage(lang) {
 <meta name="color-scheme" content="light dark">
 ${THEME_BOOT}
 ${slug === 'index.html' && lang === 'en' ? LANG_BOOT : ''}
-<script src="${base}seasons.js"></script>
+<script src="${base}seasons.js?v=${V}"></script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${urlOf(lang, slug)}">
@@ -297,14 +308,14 @@ ${others}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="${base}fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${base}fonts/fonts.css">
+<link rel="stylesheet" href="${base}fonts/fonts.css?v=${V}">
 <link rel="stylesheet" href="${MONSOON_CSS}">
-<link rel="stylesheet" href="${base}style.css">
-<link rel="stylesheet" href="${base}seasons/seasons.css">
+<link rel="stylesheet" href="${base}style.css?v=${V}">
+<link rel="stylesheet" href="${base}seasons/seasons.css?v=${V}">
 <script src="${VOODOO_JS}" defer></script>
 <script type="application/json" id="vl-i18n">${json(i18n)}</script>
-<script src="${base}site.js" defer></script>
-${slug === 'index.html' ? `<script type="module" src="${base}live/demo.js"></script>\n` : ''}<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': ld })}</script>
+<script src="${base}site.js?v=${V}" defer></script>
+${slug === 'index.html' ? `<script type="module" src="${base}live/demo.js?v=${V}"></script>\n` : ''}<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': ld })}</script>
 </head>`
   }
 
@@ -796,12 +807,12 @@ async function write404(built) {
 <meta name="description" content="${esc(t('lost.description'))}">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/vueleap/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/vueleap/fonts/fonts.css">
+<link rel="stylesheet" href="/vueleap/fonts/fonts.css?v=${V}">
 <link rel="stylesheet" href="${MONSOON_CSS}">
-<link rel="stylesheet" href="/vueleap/style.css">
+<link rel="stylesheet" href="/vueleap/style.css?v=${V}">
 <script src="${VOODOO_JS}" defer></script>
 <script type="application/json" id="vl-404">${json(copy)}</script>
-<script src="/vueleap/lost.js" defer></script>
+<script src="/vueleap/lost.js?v=${V}" defer></script>
 </head>
 <body class="antialiased vl-body is-lost">
 ${sprite()}
@@ -849,6 +860,10 @@ ${urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${DATE}</lastm
   const minify = async (file) => (await transformWithEsbuild(await fs.readFile(path.join(seasonsSrc, file), 'utf8'), file, { minify: true, target: 'es2015', loader: 'js' })).code
   await fs.writeFile(path.join(docs, 'seasons.js'), await minify('seasons.js'))
   await fs.writeFile(path.join(docs, 'seasons/fx.js'), await minify('fx.js'))
+  for (const f of ['demo.js', 'view.js']) {
+    const file = path.join(docs, 'live', f)
+    await fs.writeFile(file, stampImports(await fs.readFile(file, 'utf8')))
+  }
   void built
 }
 

@@ -2,7 +2,7 @@
 // The examples come with results computed at build time, so they show up at
 // once. Editing loads ./engine.js, the real analyzer and codemods bundled for
 // the browser, and everything then runs locally. Nothing is uploaded.
-import { findingMarks, gutter, kindOf, render, reportHtml, slim } from './view.js'
+import { findingMarks, gutter, kindOf, render, reportHtml, slim } from './view.js?v=7b9be004da'
 
 const root = document.querySelector('[data-live]')
 if (root) init(root)
@@ -97,7 +97,7 @@ function init(root) {
   const loadEngine = () => {
     if (!loading) {
       setStatus(T.loading, 'loading')
-      loading = import('./engine.js').then(
+      loading = import('./engine.js?v=7b9be004da').then(
         (mod) => {
           engine = mod
           setStatus(T.live, 'live')

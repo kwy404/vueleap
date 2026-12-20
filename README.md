@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/sponsors/kwy404"><img src="https://img.shields.io/badge/Sponsor-kwy404-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor kwy404 on GitHub"></a></p>
+
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/kwy404/vueleap@main/assets/social-preview.png" width="820" alt="A hopscotch court drawn in chalk, with Hop the frog leaping between the squares and the text Paste Vue 2, get Vue 3">
 </p>

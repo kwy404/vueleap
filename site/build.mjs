@@ -370,7 +370,7 @@ ${brand(true)}
 <div class="vl-top-end">
 <button type="button" class="vl-searchbtn" @click="$refs.palette.showModal()" v-hotkey="mod+k" aria-label="${esc(t('search.dialog'))}" aria-haspopup="dialog" aria-controls="search">${icon('ui-search')}<span class="vl-searchbtn-label">${esc(t('search.button'))}</span><span class="vl-kbd" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span></button>
 ${langMenu(slug)}
-<a class="vl-iconbtn vl-hide-sm" href="${REPO}" aria-label="${esc(t('common.github'))}">${icon('brand-github')}</a>
+<a class="vl-iconbtn vl-hide-sm" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor"><svg class="vl-ic" viewBox="0 0 24 24" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="vl-iconbtn vl-hide-sm" href="${REPO}" aria-label="${esc(t('common.github'))}">${icon('brand-github')}</a>
 <button type="button" class="vl-iconbtn vl-theme" v-theme-toggle aria-label="${esc(t('common.theme'))}" title="${esc(t('common.themeTitle'))}"><span class="vl-ti vl-ti-system">${icon('ui-system')}</span><span class="vl-ti vl-ti-light">${icon('ui-sun')}</span><span class="vl-ti vl-ti-dark">${icon('ui-moon')}</span></button>
 <details class="vl-burger"><summary class="vl-iconbtn" aria-label="${esc(t('common.menu'))}">${icon('ui-menu')}</summary><nav class="vl-burger-panel" aria-label="${esc(t('nav.mobile'))}">${links}<a class="vl-navlink" href="${REPO}">GitHub</a><a class="vl-navlink" href="${NPM}">npm</a></nav></details>
 </div>
